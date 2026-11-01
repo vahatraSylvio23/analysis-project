@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/train.dir/app/train.cpp.o -o bin/train  lib/libbtd_core.a 

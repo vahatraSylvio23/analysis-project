@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_maxpool2d.dir/tests/test_maxpool2d.cpp.o -o bin/test_maxpool2d  lib/libbtd_core.a 

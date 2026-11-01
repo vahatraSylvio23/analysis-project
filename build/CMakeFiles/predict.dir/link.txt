@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/predict.dir/app/predict.cpp.o -o bin/predict  lib/libbtd_core.a 

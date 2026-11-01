@@ -1,0 +1,90 @@
+Start testing: Nov 01 20:56 MSK
+----------------------------------------------------------
+1/5 Testing: test_tensor
+1/5 Test: test_tensor
+Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/bin/test_tensor"
+Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+"test_tensor" start time: Nov 01 20:56 MSK
+Output:
+----------------------------------------------------------
+Tensor created with shape: 2 3 4 
+Tensor size: 24
+Tensor ndim: 3
+[PASS] test_tensor
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_tensor" end time: Nov 01 20:56 MSK
+"test_tensor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: test_conv2d
+2/5 Test: test_conv2d
+Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/bin/test_conv2d"
+Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+"test_conv2d" start time: Nov 01 20:56 MSK
+Output:
+----------------------------------------------------------
+Conv2D layer created: Conv2D
+[PASS] test_conv2d
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_conv2d" end time: Nov 01 20:56 MSK
+"test_conv2d" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: test_relu
+3/5 Test: test_relu
+Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/bin/test_relu"
+Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+"test_relu" start time: Nov 01 20:56 MSK
+Output:
+----------------------------------------------------------
+ReLU layer created: ReLU
+[PASS] test_relu
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_relu" end time: Nov 01 20:56 MSK
+"test_relu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: test_maxpool2d
+4/5 Test: test_maxpool2d
+Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/bin/test_maxpool2d"
+Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+"test_maxpool2d" start time: Nov 01 20:56 MSK
+Output:
+----------------------------------------------------------
+MaxPool2D layer created: MaxPool2D
+[PASS] test_maxpool2d
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_maxpool2d" end time: Nov 01 20:56 MSK
+"test_maxpool2d" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: test_training
+5/5 Test: test_training
+Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/bin/test_training"
+Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+"test_training" start time: Nov 01 20:56 MSK
+Output:
+----------------------------------------------------------
+Sequential model created with 2 layers
+[PASS] test_training
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_training" end time: Nov 01 20:56 MSK
+"test_training" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 01 20:56 MSK
