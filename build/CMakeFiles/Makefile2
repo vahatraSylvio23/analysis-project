@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection
+CMAKE_SOURCE_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+CMAKE_BINARY_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -97,14 +97,14 @@ clean: CMakeFiles/test_training.dir/clean
 CMakeFiles/btd_core.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/btd_core.dir/build.make CMakeFiles/btd_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/btd_core.dir/build.make CMakeFiles/btd_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 "Built target btd_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 "Built target btd_core"
 .PHONY : CMakeFiles/btd_core.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/btd_core.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 17
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 17
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/btd_core.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/btd_core.dir/rule
 
 # Convenience name for target.
@@ -123,14 +123,14 @@ CMakeFiles/btd_core.dir/clean:
 CMakeFiles/train.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/train.dir/build.make CMakeFiles/train.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/train.dir/build.make CMakeFiles/train.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=32,33 "Built target train"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=32,33 "Built target train"
 .PHONY : CMakeFiles/train.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/train.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/train.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/train.dir/rule
 
 # Convenience name for target.
@@ -149,14 +149,14 @@ CMakeFiles/train.dir/clean:
 CMakeFiles/predict.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/predict.dir/build.make CMakeFiles/predict.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/predict.dir/build.make CMakeFiles/predict.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=20,21 "Built target predict"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=20,21 "Built target predict"
 .PHONY : CMakeFiles/predict.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/predict.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/predict.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/predict.dir/rule
 
 # Convenience name for target.
@@ -175,14 +175,14 @@ CMakeFiles/predict.dir/clean:
 CMakeFiles/evaluate.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/evaluate.dir/build.make CMakeFiles/evaluate.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/evaluate.dir/build.make CMakeFiles/evaluate.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=18,19 "Built target evaluate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=18,19 "Built target evaluate"
 .PHONY : CMakeFiles/evaluate.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/evaluate.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/evaluate.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/evaluate.dir/rule
 
 # Convenience name for target.
@@ -201,14 +201,14 @@ CMakeFiles/evaluate.dir/clean:
 CMakeFiles/test_tensor.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_tensor.dir/build.make CMakeFiles/test_tensor.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_tensor.dir/build.make CMakeFiles/test_tensor.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=28,29 "Built target test_tensor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=28,29 "Built target test_tensor"
 .PHONY : CMakeFiles/test_tensor.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_tensor.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_tensor.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/test_tensor.dir/rule
 
 # Convenience name for target.
@@ -227,14 +227,14 @@ CMakeFiles/test_tensor.dir/clean:
 CMakeFiles/test_conv2d.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_conv2d.dir/build.make CMakeFiles/test_conv2d.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_conv2d.dir/build.make CMakeFiles/test_conv2d.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=22,23 "Built target test_conv2d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=22,23 "Built target test_conv2d"
 .PHONY : CMakeFiles/test_conv2d.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_conv2d.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_conv2d.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/test_conv2d.dir/rule
 
 # Convenience name for target.
@@ -253,14 +253,14 @@ CMakeFiles/test_conv2d.dir/clean:
 CMakeFiles/test_relu.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relu.dir/build.make CMakeFiles/test_relu.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relu.dir/build.make CMakeFiles/test_relu.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=26,27 "Built target test_relu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=26,27 "Built target test_relu"
 .PHONY : CMakeFiles/test_relu.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_relu.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_relu.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/test_relu.dir/rule
 
 # Convenience name for target.
@@ -279,14 +279,14 @@ CMakeFiles/test_relu.dir/clean:
 CMakeFiles/test_maxpool2d.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_maxpool2d.dir/build.make CMakeFiles/test_maxpool2d.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_maxpool2d.dir/build.make CMakeFiles/test_maxpool2d.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=24,25 "Built target test_maxpool2d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=24,25 "Built target test_maxpool2d"
 .PHONY : CMakeFiles/test_maxpool2d.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_maxpool2d.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_maxpool2d.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/test_maxpool2d.dir/rule
 
 # Convenience name for target.
@@ -305,14 +305,14 @@ CMakeFiles/test_maxpool2d.dir/clean:
 CMakeFiles/test_training.dir/all: CMakeFiles/btd_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_training.dir/build.make CMakeFiles/test_training.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_training.dir/build.make CMakeFiles/test_training.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=30,31 "Built target test_training"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=30,31 "Built target test_training"
 .PHONY : CMakeFiles/test_training.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_training.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 19
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_training.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles 0
 .PHONY : CMakeFiles/test_training.dir/rule
 
 # Convenience name for target.

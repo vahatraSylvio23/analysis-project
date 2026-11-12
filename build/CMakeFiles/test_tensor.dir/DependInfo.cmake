@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/tests/test_tensor.cpp" "CMakeFiles/test_tensor.dir/tests/test_tensor.cpp.o" "gcc" "CMakeFiles/test_tensor.dir/tests/test_tensor.cpp.o.d"
+  "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/tests/test_tensor.cpp" "CMakeFiles/test_tensor.dir/tests/test_tensor.cpp.o" "gcc" "CMakeFiles/test_tensor.dir/tests/test_tensor.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

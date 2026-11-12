@@ -1,9 +1,9 @@
 CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o: \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/conv2d.cpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/conv2d.cpp \
  /usr/include/stdc-predef.h \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/nn/conv2d.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/nn/layer.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/tensor/tensor.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/nn/conv2d.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/nn/layer.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/tensor/tensor.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

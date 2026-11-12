@@ -1,8 +1,8 @@
 CMakeFiles/btd_core.dir/src/training/metrics.cpp.o: \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/metrics.cpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/metrics.cpp \
  /usr/include/stdc-predef.h \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/training/metrics.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/tensor/tensor.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/training/metrics.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/tensor/tensor.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

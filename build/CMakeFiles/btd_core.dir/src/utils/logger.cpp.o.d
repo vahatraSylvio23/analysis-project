@@ -1,7 +1,7 @@
 CMakeFiles/btd_core.dir/src/utils/logger.cpp.o: \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/utils/logger.cpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/utils/logger.cpp \
  /usr/include/stdc-predef.h \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/utils/logger.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/utils/logger.hpp \
  /usr/include/c++/13/string /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

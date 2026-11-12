@@ -7,7 +7,7 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 # The top level Makefile was generated from the following files:
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
-  "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/CMakeLists.txt"
+  "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/CMakeLists.txt"
   "CMakeFiles/3.28.3/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.28.3/CMakeSystem.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in"

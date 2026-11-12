@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include
+CXX_INCLUDES = -I/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include
 
 CXX_FLAGS = -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror
 

@@ -1,10 +1,10 @@
 CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/trainer.cpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/trainer.cpp \
  /usr/include/stdc-predef.h \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/training/trainer.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/nn/sequential.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/nn/layer.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/tensor/tensor.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/training/trainer.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/nn/sequential.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/nn/layer.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/tensor/tensor.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -214,4 +214,4 @@ CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: \
  /usr/include/c++/13/bits/ranges_algobase.h \
  /usr/include/c++/13/pstl/glue_memory_defs.h \
  /usr/include/c++/13/pstl/execution_defs.h \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/data/dataset.hpp
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/data/dataset.hpp

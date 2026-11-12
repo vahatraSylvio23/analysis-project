@@ -1,5 +1,5 @@
 CMakeFiles/predict.dir/app/predict.cpp.o: \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/app/predict.cpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/app/predict.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/iostream \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -163,5 +163,5 @@ CMakeFiles/predict.dir/app/predict.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/utils/logger.hpp \
- /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/include/utils/config.hpp
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/utils/logger.hpp \
+ /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/include/utils/config.hpp

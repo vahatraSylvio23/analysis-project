@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection
+CMAKE_SOURCE_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build
+CMAKE_BINARY_DIR = /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/btd_core.dir/depend.make
@@ -70,228 +70,228 @@ include CMakeFiles/btd_core.dir/progress.make
 include CMakeFiles/btd_core.dir/flags.make
 
 CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_loader.cpp
+CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_loader.cpp
 CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o -MF CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_loader.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o -MF CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/image_loader.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_loader.cpp
 
 CMakeFiles/btd_core.dir/src/data/image_loader.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/data/image_loader.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_loader.cpp > CMakeFiles/btd_core.dir/src/data/image_loader.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_loader.cpp > CMakeFiles/btd_core.dir/src/data/image_loader.cpp.i
 
 CMakeFiles/btd_core.dir/src/data/image_loader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/data/image_loader.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_loader.cpp -o CMakeFiles/btd_core.dir/src/data/image_loader.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_loader.cpp -o CMakeFiles/btd_core.dir/src/data/image_loader.cpp.s
 
 CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_preprocessor.cpp
+CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_preprocessor.cpp
 CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o -MF CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_preprocessor.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o -MF CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_preprocessor.cpp
 
 CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_preprocessor.cpp > CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_preprocessor.cpp > CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.i
 
 CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/image_preprocessor.cpp -o CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/image_preprocessor.cpp -o CMakeFiles/btd_core.dir/src/data/image_preprocessor.cpp.s
 
 CMakeFiles/btd_core.dir/src/data/dataset.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/data/dataset.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/dataset.cpp
+CMakeFiles/btd_core.dir/src/data/dataset.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/dataset.cpp
 CMakeFiles/btd_core.dir/src/data/dataset.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/btd_core.dir/src/data/dataset.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/dataset.cpp.o -MF CMakeFiles/btd_core.dir/src/data/dataset.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/dataset.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/dataset.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/btd_core.dir/src/data/dataset.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/data/dataset.cpp.o -MF CMakeFiles/btd_core.dir/src/data/dataset.cpp.o.d -o CMakeFiles/btd_core.dir/src/data/dataset.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/dataset.cpp
 
 CMakeFiles/btd_core.dir/src/data/dataset.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/data/dataset.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/dataset.cpp > CMakeFiles/btd_core.dir/src/data/dataset.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/dataset.cpp > CMakeFiles/btd_core.dir/src/data/dataset.cpp.i
 
 CMakeFiles/btd_core.dir/src/data/dataset.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/data/dataset.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/data/dataset.cpp -o CMakeFiles/btd_core.dir/src/data/dataset.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/data/dataset.cpp -o CMakeFiles/btd_core.dir/src/data/dataset.cpp.s
 
 CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/tensor/tensor.cpp
+CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/tensor/tensor.cpp
 CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o -MF CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o.d -o CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/tensor/tensor.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o -MF CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o.d -o CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/tensor/tensor.cpp
 
 CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/tensor/tensor.cpp > CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/tensor/tensor.cpp > CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.i
 
 CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/tensor/tensor.cpp -o CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/tensor/tensor.cpp -o CMakeFiles/btd_core.dir/src/tensor/tensor.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/conv2d.cpp
+CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/conv2d.cpp
 CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/conv2d.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/conv2d.cpp
 
 CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/conv2d.cpp > CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/conv2d.cpp > CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/conv2d.cpp -o CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/conv2d.cpp -o CMakeFiles/btd_core.dir/src/nn/conv2d.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/relu.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/relu.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/relu.cpp
+CMakeFiles/btd_core.dir/src/nn/relu.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/relu.cpp
 CMakeFiles/btd_core.dir/src/nn/relu.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/btd_core.dir/src/nn/relu.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/relu.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/relu.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/relu.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/relu.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/btd_core.dir/src/nn/relu.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/relu.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/relu.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/relu.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/relu.cpp
 
 CMakeFiles/btd_core.dir/src/nn/relu.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/relu.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/relu.cpp > CMakeFiles/btd_core.dir/src/nn/relu.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/relu.cpp > CMakeFiles/btd_core.dir/src/nn/relu.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/relu.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/relu.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/relu.cpp -o CMakeFiles/btd_core.dir/src/nn/relu.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/relu.cpp -o CMakeFiles/btd_core.dir/src/nn/relu.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/maxpool2d.cpp
+CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/maxpool2d.cpp
 CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/maxpool2d.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/maxpool2d.cpp
 
 CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/maxpool2d.cpp > CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/maxpool2d.cpp > CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/maxpool2d.cpp -o CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/maxpool2d.cpp -o CMakeFiles/btd_core.dir/src/nn/maxpool2d.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/flatten.cpp
+CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/flatten.cpp
 CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/flatten.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/flatten.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/flatten.cpp
 
 CMakeFiles/btd_core.dir/src/nn/flatten.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/flatten.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/flatten.cpp > CMakeFiles/btd_core.dir/src/nn/flatten.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/flatten.cpp > CMakeFiles/btd_core.dir/src/nn/flatten.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/flatten.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/flatten.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/flatten.cpp -o CMakeFiles/btd_core.dir/src/nn/flatten.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/flatten.cpp -o CMakeFiles/btd_core.dir/src/nn/flatten.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/linear.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/linear.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/linear.cpp
+CMakeFiles/btd_core.dir/src/nn/linear.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/linear.cpp
 CMakeFiles/btd_core.dir/src/nn/linear.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/btd_core.dir/src/nn/linear.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/linear.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/linear.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/linear.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/linear.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/btd_core.dir/src/nn/linear.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/linear.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/linear.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/linear.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/linear.cpp
 
 CMakeFiles/btd_core.dir/src/nn/linear.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/linear.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/linear.cpp > CMakeFiles/btd_core.dir/src/nn/linear.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/linear.cpp > CMakeFiles/btd_core.dir/src/nn/linear.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/linear.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/linear.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/linear.cpp -o CMakeFiles/btd_core.dir/src/nn/linear.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/linear.cpp -o CMakeFiles/btd_core.dir/src/nn/linear.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/softmax.cpp
+CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/softmax.cpp
 CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/softmax.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/softmax.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/softmax.cpp
 
 CMakeFiles/btd_core.dir/src/nn/softmax.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/softmax.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/softmax.cpp > CMakeFiles/btd_core.dir/src/nn/softmax.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/softmax.cpp > CMakeFiles/btd_core.dir/src/nn/softmax.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/softmax.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/softmax.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/softmax.cpp -o CMakeFiles/btd_core.dir/src/nn/softmax.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/softmax.cpp -o CMakeFiles/btd_core.dir/src/nn/softmax.cpp.s
 
 CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/sequential.cpp
+CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/sequential.cpp
 CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/sequential.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o -MF CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o.d -o CMakeFiles/btd_core.dir/src/nn/sequential.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/sequential.cpp
 
 CMakeFiles/btd_core.dir/src/nn/sequential.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/nn/sequential.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/sequential.cpp > CMakeFiles/btd_core.dir/src/nn/sequential.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/sequential.cpp > CMakeFiles/btd_core.dir/src/nn/sequential.cpp.i
 
 CMakeFiles/btd_core.dir/src/nn/sequential.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/nn/sequential.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/nn/sequential.cpp -o CMakeFiles/btd_core.dir/src/nn/sequential.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/nn/sequential.cpp -o CMakeFiles/btd_core.dir/src/nn/sequential.cpp.s
 
 CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/loss/cross_entropy.cpp
+CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/loss/cross_entropy.cpp
 CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o -MF CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o.d -o CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/loss/cross_entropy.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o -MF CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o.d -o CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/loss/cross_entropy.cpp
 
 CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/loss/cross_entropy.cpp > CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/loss/cross_entropy.cpp > CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.i
 
 CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/loss/cross_entropy.cpp -o CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/loss/cross_entropy.cpp -o CMakeFiles/btd_core.dir/src/loss/cross_entropy.cpp.s
 
 CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/optim/sgd.cpp
+CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/optim/sgd.cpp
 CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o -MF CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o.d -o CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/optim/sgd.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o -MF CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o.d -o CMakeFiles/btd_core.dir/src/optim/sgd.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/optim/sgd.cpp
 
 CMakeFiles/btd_core.dir/src/optim/sgd.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/optim/sgd.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/optim/sgd.cpp > CMakeFiles/btd_core.dir/src/optim/sgd.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/optim/sgd.cpp > CMakeFiles/btd_core.dir/src/optim/sgd.cpp.i
 
 CMakeFiles/btd_core.dir/src/optim/sgd.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/optim/sgd.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/optim/sgd.cpp -o CMakeFiles/btd_core.dir/src/optim/sgd.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/optim/sgd.cpp -o CMakeFiles/btd_core.dir/src/optim/sgd.cpp.s
 
 CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/trainer.cpp
+CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/trainer.cpp
 CMakeFiles/btd_core.dir/src/training/trainer.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/btd_core.dir/src/training/trainer.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/training/trainer.cpp.o -MF CMakeFiles/btd_core.dir/src/training/trainer.cpp.o.d -o CMakeFiles/btd_core.dir/src/training/trainer.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/trainer.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/btd_core.dir/src/training/trainer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/training/trainer.cpp.o -MF CMakeFiles/btd_core.dir/src/training/trainer.cpp.o.d -o CMakeFiles/btd_core.dir/src/training/trainer.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/trainer.cpp
 
 CMakeFiles/btd_core.dir/src/training/trainer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/training/trainer.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/trainer.cpp > CMakeFiles/btd_core.dir/src/training/trainer.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/trainer.cpp > CMakeFiles/btd_core.dir/src/training/trainer.cpp.i
 
 CMakeFiles/btd_core.dir/src/training/trainer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/training/trainer.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/trainer.cpp -o CMakeFiles/btd_core.dir/src/training/trainer.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/trainer.cpp -o CMakeFiles/btd_core.dir/src/training/trainer.cpp.s
 
 CMakeFiles/btd_core.dir/src/training/metrics.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/training/metrics.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/metrics.cpp
+CMakeFiles/btd_core.dir/src/training/metrics.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/metrics.cpp
 CMakeFiles/btd_core.dir/src/training/metrics.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/btd_core.dir/src/training/metrics.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/training/metrics.cpp.o -MF CMakeFiles/btd_core.dir/src/training/metrics.cpp.o.d -o CMakeFiles/btd_core.dir/src/training/metrics.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/metrics.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/btd_core.dir/src/training/metrics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/training/metrics.cpp.o -MF CMakeFiles/btd_core.dir/src/training/metrics.cpp.o.d -o CMakeFiles/btd_core.dir/src/training/metrics.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/metrics.cpp
 
 CMakeFiles/btd_core.dir/src/training/metrics.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/training/metrics.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/metrics.cpp > CMakeFiles/btd_core.dir/src/training/metrics.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/metrics.cpp > CMakeFiles/btd_core.dir/src/training/metrics.cpp.i
 
 CMakeFiles/btd_core.dir/src/training/metrics.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/training/metrics.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/training/metrics.cpp -o CMakeFiles/btd_core.dir/src/training/metrics.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/training/metrics.cpp -o CMakeFiles/btd_core.dir/src/training/metrics.cpp.s
 
 CMakeFiles/btd_core.dir/src/utils/logger.cpp.o: CMakeFiles/btd_core.dir/flags.make
-CMakeFiles/btd_core.dir/src/utils/logger.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/utils/logger.cpp
+CMakeFiles/btd_core.dir/src/utils/logger.cpp.o: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/utils/logger.cpp
 CMakeFiles/btd_core.dir/src/utils/logger.cpp.o: CMakeFiles/btd_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/btd_core.dir/src/utils/logger.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/utils/logger.cpp.o -MF CMakeFiles/btd_core.dir/src/utils/logger.cpp.o.d -o CMakeFiles/btd_core.dir/src/utils/logger.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/utils/logger.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/btd_core.dir/src/utils/logger.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/btd_core.dir/src/utils/logger.cpp.o -MF CMakeFiles/btd_core.dir/src/utils/logger.cpp.o.d -o CMakeFiles/btd_core.dir/src/utils/logger.cpp.o -c /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/utils/logger.cpp
 
 CMakeFiles/btd_core.dir/src/utils/logger.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/btd_core.dir/src/utils/logger.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/utils/logger.cpp > CMakeFiles/btd_core.dir/src/utils/logger.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/utils/logger.cpp > CMakeFiles/btd_core.dir/src/utils/logger.cpp.i
 
 CMakeFiles/btd_core.dir/src/utils/logger.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/btd_core.dir/src/utils/logger.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/src/utils/logger.cpp -o CMakeFiles/btd_core.dir/src/utils/logger.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/src/utils/logger.cpp -o CMakeFiles/btd_core.dir/src/utils/logger.cpp.s
 
 # Object files for target btd_core
 btd_core_OBJECTS = \
@@ -333,7 +333,7 @@ lib/libbtd_core.a: CMakeFiles/btd_core.dir/src/training/metrics.cpp.o
 lib/libbtd_core.a: CMakeFiles/btd_core.dir/src/utils/logger.cpp.o
 lib/libbtd_core.a: CMakeFiles/btd_core.dir/build.make
 lib/libbtd_core.a: CMakeFiles/btd_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX static library lib/libbtd_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX static library lib/libbtd_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/btd_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/btd_core.dir/link.txt --verbose=$(VERBOSE)
 
@@ -346,6 +346,6 @@ CMakeFiles/btd_core.dir/clean:
 .PHONY : CMakeFiles/btd_core.dir/clean
 
 CMakeFiles/btd_core.dir/depend:
-	cd /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/brain-tumor-detection/build/CMakeFiles/btd_core.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/CMakeFiles/btd_core.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/btd_core.dir/depend
 
