@@ -6,7 +6,6 @@
 #include <random>
 
 namespace btd {
-
 Tensor::Tensor(const std::vector<size_t>& shape) 
     : mShape(shape), mData(calculateSize()) {
 }

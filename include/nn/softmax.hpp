@@ -2,6 +2,7 @@
 #define BTD_SOFTMAX_HPP
 
 #include "layer.hpp"
+#include <vector>
 
 namespace btd {
 
@@ -15,6 +16,10 @@ public:
     Tensor forward(const Tensor& input) override;
     Tensor backward(const Tensor& gradOutput) override;
     std::string getName() const override;
+    
+private:
+    std::vector<float> mOutput;  // Store output for backward pass
+    std::vector<size_t> mOutputShape;
 };
 
 } // namespace btd
