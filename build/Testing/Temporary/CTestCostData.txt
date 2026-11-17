@@ -1,6 +1,6 @@
-test_tensor 2 0.00175558
-test_conv2d 2 0.00117543
-test_relu 2 0.00246975
-test_maxpool2d 2 0.00119642
-test_training 2 0.00132814
+test_tensor 3 0.000862116
+test_conv2d 3 0.00086287
+test_relu 3 0.000779761
+test_maxpool2d 3 0.000789072
+test_training 3 0.00080361
 ---

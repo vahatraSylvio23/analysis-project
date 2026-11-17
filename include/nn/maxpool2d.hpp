@@ -2,6 +2,7 @@
 #define BTD_MAXPOOL2D_HPP
 
 #include "layer.hpp"
+#include <vector>
 
 namespace btd {
 
@@ -24,6 +25,10 @@ public:
 private:
     int mPoolSize;
     int mStride;
+    
+    std::vector<float> mLastInput;
+    std::vector<size_t> mLastInputShape;
+    std::vector<int> mMaxIndices;  // Store indices of max values
 };
 
 } // namespace btd

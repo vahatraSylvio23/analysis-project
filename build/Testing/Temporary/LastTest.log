@@ -1,10 +1,10 @@
-Start testing: Nov 16 15:46 MSK
+Start testing: Nov 17 21:34 MSK
 ----------------------------------------------------------
 1/5 Testing: test_tensor
 1/5 Test: test_tensor
 Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/bin/test_tensor"
 Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
-"test_tensor" start time: Nov 16 15:46 MSK
+"test_tensor" start time: Nov 17 21:34 MSK
 Output:
 ----------------------------------------------------------
 === TEST 1: Creation and Shape ===
@@ -46,7 +46,7 @@ Min: -3 (expected: -3.0)
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_tensor" end time: Nov 16 15:46 MSK
+"test_tensor" end time: Nov 17 21:34 MSK
 "test_tensor" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -54,7 +54,7 @@ Test Passed.
 2/5 Test: test_conv2d
 Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/bin/test_conv2d"
 Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
-"test_conv2d" start time: Nov 16 15:46 MSK
+"test_conv2d" start time: Nov 17 21:34 MSK
 Output:
 ----------------------------------------------------------
 Conv2D layer created: Conv2D
@@ -63,7 +63,7 @@ Conv2D layer created: Conv2D
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_conv2d" end time: Nov 16 15:46 MSK
+"test_conv2d" end time: Nov 17 21:34 MSK
 "test_conv2d" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -71,7 +71,7 @@ Test Passed.
 3/5 Test: test_relu
 Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/bin/test_relu"
 Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
-"test_relu" start time: Nov 16 15:46 MSK
+"test_relu" start time: Nov 17 21:34 MSK
 Output:
 ----------------------------------------------------------
 ReLU layer created: ReLU
@@ -80,7 +80,7 @@ ReLU layer created: ReLU
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_relu" end time: Nov 16 15:46 MSK
+"test_relu" end time: Nov 17 21:34 MSK
 "test_relu" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -88,7 +88,7 @@ Test Passed.
 4/5 Test: test_maxpool2d
 Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/bin/test_maxpool2d"
 Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
-"test_maxpool2d" start time: Nov 16 15:46 MSK
+"test_maxpool2d" start time: Nov 17 21:34 MSK
 Output:
 ----------------------------------------------------------
 MaxPool2D layer created: MaxPool2D
@@ -97,7 +97,7 @@ MaxPool2D layer created: MaxPool2D
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_maxpool2d" end time: Nov 16 15:46 MSK
+"test_maxpool2d" end time: Nov 17 21:34 MSK
 "test_maxpool2d" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -105,7 +105,7 @@ Test Passed.
 5/5 Test: test_training
 Command: "/home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build/bin/test_training"
 Directory: /home/vahatra/Documents/L3-MIT-2025-2026/ANALYSE/projet/analysis-project/build
-"test_training" start time: Nov 16 15:46 MSK
+"test_training" start time: Nov 17 21:34 MSK
 Output:
 ----------------------------------------------------------
 Sequential model created with 2 layers
@@ -114,8 +114,8 @@ Sequential model created with 2 layers
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_training" end time: Nov 16 15:46 MSK
+"test_training" end time: Nov 17 21:34 MSK
 "test_training" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 16 15:46 MSK
+End testing: Nov 17 21:34 MSK
