@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/evaluate.dir/app/evaluate.cpp.o -o bin/evaluate  lib/libbtd_core.a 

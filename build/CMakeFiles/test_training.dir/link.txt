@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_training.dir/tests/test_training.cpp.o -o bin/test_training  lib/libbtd_core.a 

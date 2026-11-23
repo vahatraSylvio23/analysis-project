@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_conv2d.dir/tests/test_conv2d.cpp.o -o bin/test_conv2d  lib/libbtd_core.a 

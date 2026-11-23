@@ -1,0 +1,20 @@
+# Build/test directories are machine-specific (CMakeCache.txt stores absolute paths)
+build/
+cmake-build-*/
+out/
+Testing/
+tests/Testing/
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# IDE / editor / OS files
+.idea/
+.vscode/
+*.user
+.DS_Store
+Thumbs.db

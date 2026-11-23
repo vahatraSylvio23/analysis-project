@@ -10,11 +10,18 @@
 
 ### 1. Configure the project
 
+Run this from the project root (works from any checkout path):
+
 ```bash
-cd brain-tumor-detection
-mkdir -p build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
+cd <project-root>
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+```
+
+The `build/` directory is local and ignored by Git. `CMakeCache.txt` stores absolute paths, so a cache copied from another computer cannot be reused. To regenerate it:
+
+```bash
+cmake -S . -B build --fresh   # CMake >= 3.24
+# or: rm -rf build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 ```
 
 ### 2. Build
@@ -47,15 +54,15 @@ make test
 ### Debug build with symbols
 
 ```bash
-cmake .. -DCMAKE_BUILD_TYPE=Debug
-make -j$(nproc)
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j$(nproc)
 ```
 
 ### Release build (optimized)
 
 ```bash
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make -j$(nproc)
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
 ```
 
 ### With verbose output
@@ -80,6 +87,9 @@ make test
 ./bin/test_relu
 ./bin/test_maxpool2d
 ./bin/test_training
+./bin/test_loss
+./bin/test_optim
+./bin/test_integration
 ```
 
 ### Run tests with verbose output
@@ -138,6 +148,17 @@ sudo apt-get install clang
 xcode-select --install
 ```
 
+### CMake error: "current CMakeCache.txt directory is different"
+
+This happens when `build/` was copied from another machine or another path. Regenerate the cache:
+
+```bash
+cmake -S . -B build --fresh
+# or: rm -rf build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+```
+
+Never commit `build/`; it is ignored by Git via `.gitignore`.
+
 ### Build fails with compiler errors
 
 Make sure you have C++20 support:
@@ -176,8 +197,16 @@ These ensure:
 For maximum performance:
 
 ```bash
-cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O3 -march=native"
-make -j$(nproc)
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O3 -march=native"
+cmake --build build -j$(nproc)
 ```
 
 The `-march=native` flag enables optimizations specific to your CPU.
+
+## Independent machine build
+```
+cd <project-root>
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
+```

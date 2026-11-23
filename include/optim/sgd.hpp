@@ -2,6 +2,7 @@
 #define BTD_SGD_HPP
 
 #include "tensor/tensor.hpp"
+#include <vector>
 
 namespace btd {
 
@@ -12,13 +13,21 @@ class SGD {
 public:
     /**
      * @brief Constructor
-     * @param learningRate Learning rate
-     * @param momentum Momentum coefficient
+     * @param learning_rate Learning rate
+     * @param momentum Momentum coefficient (optional, kept for compatibility)
      */
-    SGD(float learningRate = 0.01f, float momentum = 0.0f);
-    
+    SGD(float learning_rate = 0.01f, float momentum = 0.0f);
+
     /**
-     * @brief Update parameters
+     * @brief Update parameters: param -= learning_rate * grad
+     * @param params Parameters to update
+     * @param grads Gradients for the parameters
+     * @throws std::invalid_argument if the sizes differ or a pointer is null
+     */
+    void step(std::vector<Tensor*> params, std::vector<Tensor> grads);
+
+    /**
+     * @brief Update a single parameter tensor
      * @param parameters Parameters to update
      * @param gradients Gradients for the parameters
      */

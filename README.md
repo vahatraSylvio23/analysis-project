@@ -20,13 +20,18 @@ This project implements a deep learning framework entirely in C++, designed to c
 
 ## Building the Project
 
-### 1. Create build directory and configure
+### 1. Configure from the project root
 
 ```bash
-cd brain-tumor-detection
-mkdir -p build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
+cd <project-root>
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+```
+
+`build/` is generated locally and is **not** committed: `CMakeCache.txt` contains absolute paths from the machine that created it. If you get a "current CMakeCache.txt directory is different" error, regenerate it:
+
+```bash
+cmake -S . -B build --fresh   # CMake >= 3.24
+# or: rm -rf build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 ```
 
 ### 2. Compile the project
@@ -101,6 +106,9 @@ Or run individual tests:
 ./build/bin/test_relu
 ./build/bin/test_maxpool2d
 ./build/bin/test_training
+./build/bin/test_loss
+./build/bin/test_optim
+./build/bin/test_integration
 ```
 
 ## Compiler Configuration
