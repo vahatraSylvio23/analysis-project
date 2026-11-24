@@ -2,9 +2,23 @@
 #define BTD_TRAINER_HPP
 
 #include "nn/sequential.hpp"
-#include "data/dataset.hpp"
+#include "loss/cross_entropy.hpp"
+#include "optim/sgd.hpp"
+#include <vector>
+#include <utility>
 
 namespace btd {
+
+/**
+ * @brief Training metrics
+ */
+struct TrainingMetrics {
+    float loss = 0.0f;
+    float accuracy = 0.0f;
+    float precision = 0.0f;
+    float recall = 0.0f;
+    float f1_score = 0.0f;
+};
 
 /**
  * @brief Trainer class for model training
@@ -14,27 +28,29 @@ public:
     /**
      * @brief Constructor
      * @param model Pointer to the Sequential model
-     * @param dataset Pointer to the dataset
+     * @param loss Pointer to the loss function
+     * @param optimizer Pointer to the optimizer
      */
-    Trainer(Sequential* model, Dataset* dataset);
+    Trainer(Sequential* model, CrossEntropyLoss* loss, SGD* optimizer);
     
     /**
-     * @brief Train the model
-     * @param epochs Number of training epochs
-     * @param batchSize Batch size for training
+     * @brief Train one epoch
+     * @param batches Vector of batch pairs (inputs, targets)
+     * @return Average loss for the epoch
      */
-    void train(int epochs, int batchSize = 32);
+    float trainEpoch(const std::vector<std::pair<Tensor, Tensor>>& batches);
     
     /**
      * @brief Evaluate model performance
-     * @param dataset Evaluation dataset
+     * @param batches Vector of batch pairs (inputs, targets)
      * @return Evaluation metrics
      */
-    void evaluate(const Dataset& dataset);
+    TrainingMetrics evaluate(const std::vector<std::pair<Tensor, Tensor>>& batches);
     
 private:
     Sequential* mModel;
-    Dataset* mDataset;
+    CrossEntropyLoss* mLoss;
+    SGD* mOptimizer;
 };
 
 } // namespace btd

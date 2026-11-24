@@ -9,6 +9,17 @@ namespace btd {
 /**
  * @brief Metrics for model evaluation
  */
+
+// Standalone metric functions
+float computeAccuracy(const Tensor& predictions, const Tensor& targets);
+float computePrecision(const Tensor& predictions, const Tensor& targets);
+float computeRecall(const Tensor& predictions, const Tensor& targets);
+float computeF1Score(const Tensor& predictions, const Tensor& targets);
+std::vector<std::vector<int>> computeConfusionMatrix(const Tensor& predictions, const Tensor& targets);
+
+/**
+ * @brief Metrics class for compatibility
+ */
 class Metrics {
 public:
     /**

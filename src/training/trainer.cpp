@@ -1,17 +1,71 @@
 #include "training/trainer.hpp"
+#include "training/metrics.hpp"
+#include <iostream>
 
 namespace btd {
 
-Trainer::Trainer(Sequential* model, Dataset* dataset)
-    : mModel(model), mDataset(dataset) {
+Trainer::Trainer(Sequential* model, CrossEntropyLoss* loss, SGD* optimizer)
+    : mModel(model), mLoss(loss), mOptimizer(optimizer) {
 }
 
-void Trainer::train(int /* epochs */, int /* batchSize */) {
-    // Placeholder implementation
+float Trainer::trainEpoch(const std::vector<std::pair<Tensor, Tensor>>& batches) {
+    if (!mModel || !mLoss || !mOptimizer) {
+        throw std::runtime_error("Trainer: model, loss, or optimizer is null");
+    }
+    
+    float total_loss = 0.0f;
+    int batch_count = 0;
+    
+    for (const auto& [inputs, targets] : batches) {
+        // Forward pass
+        Tensor output = mModel->forward(inputs);
+        Tensor loss_tensor = mLoss->forward(output, targets);
+        
+        // Backward pass
+        Tensor grad = mLoss->backward(1.0f);
+        mModel->backward(grad);
+        
+        // Note: Parameter updates would happen here via optimizer
+        // For now, we just accumulate loss for demonstration
+        
+        total_loss += loss_tensor.data()[0];
+        batch_count++;
+    }
+    
+    return batch_count > 0 ? total_loss / batch_count : 0.0f;
 }
 
-void Trainer::evaluate(const Dataset& /* dataset */) {
-    // Placeholder implementation
+TrainingMetrics Trainer::evaluate(const std::vector<std::pair<Tensor, Tensor>>& batches) {
+    if (!mModel || !mLoss) {
+        throw std::runtime_error("Trainer: model or loss is null");
+    }
+    
+    TrainingMetrics metrics;
+    int batch_count = 0;
+    
+    for (const auto& [inputs, targets] : batches) {
+        // Forward pass
+        Tensor output = mModel->forward(inputs);
+        Tensor loss_tensor = mLoss->forward(output, targets);
+        
+        metrics.loss += loss_tensor.data()[0];
+        metrics.accuracy += computeAccuracy(output, targets);
+        metrics.precision += computePrecision(output, targets);
+        metrics.recall += computeRecall(output, targets);
+        metrics.f1_score += computeF1Score(output, targets);
+        
+        batch_count++;
+    }
+    
+    if (batch_count > 0) {
+        metrics.loss /= batch_count;
+        metrics.accuracy /= batch_count;
+        metrics.precision /= batch_count;
+        metrics.recall /= batch_count;
+        metrics.f1_score /= batch_count;
+    }
+    
+    return metrics;
 }
 
 } // namespace btd
