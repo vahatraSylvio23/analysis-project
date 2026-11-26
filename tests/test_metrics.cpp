@@ -23,6 +23,20 @@ btd::Tensor makeTensor(size_t rows, size_t cols, const std::vector<float>& value
     return tensor;
 }
 
+// Build a [rows, classes] one-hot tensor from a list of class indices.
+btd::Tensor makeOneHot(const std::vector<int>& classes, size_t numClasses) {
+    btd::Tensor tensor({classes.size(), numClasses});
+    tensor.fill(0.0f);
+    for (size_t i = 0; i < classes.size(); ++i) {
+        tensor.data()[i * numClasses + static_cast<size_t>(classes[i])] = 1.0f;
+    }
+    return tensor;
+}
+
+bool near(float a, float b) {
+    return std::fabs(a - b) < 1e-4f;
+}
+
 } // namespace
 
 int main() {
@@ -64,6 +78,59 @@ int main() {
             const float acc = btd::computeAccuracy(pred, target);
             std::cout << "Batch of 4 (3 correct): " << acc << std::endl;
             check(std::fabs(acc - 0.75f) < 1e-6f, "3 correct out of 4 must give 0.75");
+        }
+
+        // B4 - Precision & Recall (macro average over classes)
+
+        // Perfect predictions (all 3 classes present) -> precision = recall = 1
+        {
+            const auto target = makeOneHot({0, 1, 2, 0, 1, 2}, 3);
+            const auto pred = makeOneHot({0, 1, 2, 0, 1, 2}, 3);
+            const float p = btd::computePrecision(pred, target);
+            const float r = btd::computeRecall(pred, target);
+            std::cout << "Perfect: precision=" << p << " recall=" << r << std::endl;
+            check(near(p, 1.0f) && near(r, 1.0f), "perfect predictions must give 1.0");
+        }
+
+        // Known case: targets [0,0,0,1,2], predictions [0,0,1,1,2]
+        //   class 0: TP=2 FP=0 FN=1 -> P=1.0   R=0.6667
+        //   class 1: TP=1 FP=1 FN=0 -> P=0.5   R=1.0
+        //   class 2: TP=1 FP=0 FN=0 -> P=1.0   R=1.0
+        //   macro precision = 0.8333, macro recall = 0.8889
+        {
+            const auto target = makeOneHot({0, 0, 0, 1, 2}, 3);
+            const auto pred = makeOneHot({0, 0, 1, 1, 2}, 3);
+            const float p = btd::computePrecision(pred, target);
+            const float r = btd::computeRecall(pred, target);
+            std::cout << "Known case: precision=" << p << " recall=" << r << std::endl;
+            check(near(p, 0.8333f), "macro precision must be 0.8333");
+            check(near(r, 0.8889f), "macro recall must be 0.8889");
+        }
+
+        // Everything wrong -> precision = recall = 0
+        {
+            const auto target = makeOneHot({0, 1, 2}, 3);
+            const auto pred = makeOneHot({1, 2, 0}, 3);
+            const float p = btd::computePrecision(pred, target);
+            const float r = btd::computeRecall(pred, target);
+            std::cout << "All wrong: precision=" << p << " recall=" << r << std::endl;
+            check(near(p, 0.0f) && near(r, 0.0f), "all wrong must give 0.0");
+        }
+
+        // Both metrics stay in [0, 1] on soft (non one-hot) predictions
+        {
+            const auto target = makeOneHot({0, 1, 2, 1}, 3);
+            const auto pred = makeTensor(4, 3, {
+                0.5f, 0.3f, 0.2f,
+                0.1f, 0.6f, 0.3f,
+                0.4f, 0.4f, 0.2f,
+                0.2f, 0.2f, 0.6f
+            });
+            const float p = btd::computePrecision(pred, target);
+            const float r = btd::computeRecall(pred, target);
+            std::cout << "Soft predictions: precision=" << p << " recall=" << r << std::endl;
+            check(p >= 0.0f && p <= 1.0f, "precision must be in [0, 1]");
+            check(r >= 0.0f && r <= 1.0f, "recall must be in [0, 1]");
         }
 
         std::cout << "[PASS] test_metrics" << std::endl;
