@@ -22,6 +22,26 @@ Tensor Sequential::backward(const Tensor& gradOutput) {
     return gradient;
 }
 
+std::vector<Tensor*> Sequential::getParameters() {
+    std::vector<Tensor*> params;
+    for (auto& layer : mLayers) {
+        for (Tensor* p : layer->getParameters()) {
+            params.push_back(p);
+        }
+    }
+    return params;
+}
+
+std::vector<Tensor> Sequential::getGradients() const {
+    std::vector<Tensor> grads;
+    for (const auto& layer : mLayers) {
+        for (const Tensor& g : layer->getGradients()) {
+            grads.push_back(g);
+        }
+    }
+    return grads;
+}
+
 size_t Sequential::getNumLayers() const {
     return mLayers.size();
 }

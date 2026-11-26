@@ -120,6 +120,14 @@ Tensor Conv2D::backward(const Tensor& gradOutput) {
     return gradInput;
 }
 
+std::vector<Tensor*> Conv2D::getParameters() {
+    return {&mKernels, &mBias};
+}
+
+std::vector<Tensor> Conv2D::getGradients() const {
+    return {mKernelGrad, mBiasGrad};
+}
+
 std::string Conv2D::getName() const {
     return "Conv2D";
 }

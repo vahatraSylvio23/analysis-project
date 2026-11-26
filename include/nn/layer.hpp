@@ -2,6 +2,8 @@
 #define BTD_LAYER_HPP
 
 #include "tensor/tensor.hpp"
+#include <string>
+#include <vector>
 
 namespace btd {
 
@@ -31,6 +33,18 @@ public:
      * @return The name of the layer
      */
     virtual std::string getName() const = 0;
+
+    /**
+     * @brief Get the trainable parameters of the layer
+     * @return Pointers to the parameter tensors (empty for layers without parameters)
+     */
+    virtual std::vector<Tensor*> getParameters() { return {}; }
+
+    /**
+     * @brief Get the gradients computed by the last backward pass
+     * @return Gradient tensors, in the same order as getParameters()
+     */
+    virtual std::vector<Tensor> getGradients() const { return {}; }
 };
 
 } // namespace btd

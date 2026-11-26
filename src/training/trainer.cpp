@@ -1,6 +1,7 @@
 #include "training/trainer.hpp"
 #include "training/metrics.hpp"
 #include <iostream>
+#include <stdexcept>
 
 namespace btd {
 
@@ -25,8 +26,8 @@ float Trainer::trainEpoch(const std::vector<std::pair<Tensor, Tensor>>& batches)
         Tensor grad = mLoss->backward(1.0f);
         mModel->backward(grad);
         
-        // Note: Parameter updates would happen here via optimizer
-        // For now, we just accumulate loss for demonstration
+        // Parameter update: param -= lr * grad
+        mOptimizer->step(mModel->getParameters(), mModel->getGradients());
         
         total_loss += loss_tensor.data()[0];
         batch_count++;

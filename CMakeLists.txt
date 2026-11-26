@@ -118,6 +118,7 @@ set(TEST_SOURCES
     tests/test_relu.cpp
     tests/test_maxpool2d.cpp
     tests/test_training.cpp
+    tests/test_trainer.cpp
     tests/test_loss.cpp
     tests/test_optim.cpp
     tests/test_integration.cpp
