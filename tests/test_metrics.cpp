@@ -180,6 +180,69 @@ int main() {
             check(f1 >= 0.0f && f1 <= 1.0f, "F1 must be in [0, 1]");
         }
 
+        // B6 - Confusion matrix: matrix[true_class][pred_class] = count
+
+        // Known case: targets [0,0,0,1,2], predictions [0,0,1,1,2]
+        //   row 0 (true 0): 2 predicted 0, 1 predicted 1
+        //   row 1 (true 1): 1 predicted 1
+        //   row 2 (true 2): 1 predicted 2
+        {
+            const auto target = makeOneHot({0, 0, 0, 1, 2}, 3);
+            const auto pred = makeOneHot({0, 0, 1, 1, 2}, 3);
+            const auto cm = btd::computeConfusionMatrix(pred, target);
+
+            check(cm.size() == 3, "matrix must have num_classes rows");
+            for (const auto& row : cm) {
+                check(row.size() == 3, "matrix must have num_classes columns");
+            }
+
+            const std::vector<std::vector<int>> expected = {
+                {2, 1, 0},
+                {0, 1, 0},
+                {0, 0, 1}
+            };
+            check(cm == expected, "confusion matrix content is wrong");
+            std::cout << "Known case: confusion matrix OK (3x3)" << std::endl;
+        }
+
+        // Diagonal sum == number of correct samples, total sum == number of samples
+        {
+            const auto target = makeOneHot({0, 1, 2, 1, 0, 2, 1}, 3);
+            const auto pred = makeOneHot({0, 1, 1, 1, 2, 2, 0}, 3);
+            const auto cm = btd::computeConfusionMatrix(pred, target);
+
+            int diagonal = 0;
+            int total = 0;
+            for (size_t i = 0; i < cm.size(); ++i) {
+                for (size_t j = 0; j < cm[i].size(); ++j) {
+                    total += cm[i][j];
+                    if (i == j) {
+                        diagonal += cm[i][j];
+                    }
+                }
+            }
+            const float acc = btd::computeAccuracy(pred, target);
+            std::cout << "Diagonal=" << diagonal << " total=" << total
+                      << " accuracy=" << acc << std::endl;
+
+            check(total == 7, "sum of the matrix must be the number of samples");
+            check(diagonal == 4, "diagonal must be the number of correct samples");
+            check(near(acc, static_cast<float>(diagonal) / static_cast<float>(total)),
+                  "diagonal / total must match accuracy");
+        }
+
+        // Perfect predictions -> only the diagonal is filled
+        {
+            const auto target = makeOneHot({0, 1, 2, 0, 1, 2}, 3);
+            const auto cm = btd::computeConfusionMatrix(target, target);
+            for (size_t i = 0; i < cm.size(); ++i) {
+                for (size_t j = 0; j < cm[i].size(); ++j) {
+                    check(cm[i][j] == (i == j ? 2 : 0), "perfect case must be diagonal");
+                }
+            }
+            std::cout << "Perfect: only the diagonal is filled" << std::endl;
+        }
+
         std::cout << "[PASS] test_metrics" << std::endl;
         return 0;
     } catch (const std::exception& e) {
