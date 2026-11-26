@@ -133,6 +133,53 @@ int main() {
             check(r >= 0.0f && r <= 1.0f, "recall must be in [0, 1]");
         }
 
+        // B5 - F1-score = 2 * (precision * recall) / (precision + recall)
+
+        // Perfect predictions -> F1 = 1
+        {
+            const auto target = makeOneHot({0, 1, 2, 0, 1, 2}, 3);
+            const auto pred = makeOneHot({0, 1, 2, 0, 1, 2}, 3);
+            const float f1 = btd::computeF1Score(pred, target);
+            std::cout << "Perfect: f1=" << f1 << std::endl;
+            check(near(f1, 1.0f), "perfect predictions must give F1 = 1.0");
+        }
+
+        // Everything wrong -> F1 = 0 (no division by zero, no NaN)
+        {
+            const auto target = makeOneHot({0, 1, 2}, 3);
+            const auto pred = makeOneHot({1, 2, 0}, 3);
+            const float f1 = btd::computeF1Score(pred, target);
+            std::cout << "All wrong: f1=" << f1 << std::endl;
+            check(std::isfinite(f1) && near(f1, 0.0f), "all wrong must give F1 = 0.0");
+        }
+
+        // Known case (same as B4): P = 0.8333, R = 0.8889
+        //   F1 = 2 * 0.8333 * 0.8889 / (0.8333 + 0.8889) = 0.8602
+        {
+            const auto target = makeOneHot({0, 0, 0, 1, 2}, 3);
+            const auto pred = makeOneHot({0, 0, 1, 1, 2}, 3);
+            const float p = btd::computePrecision(pred, target);
+            const float r = btd::computeRecall(pred, target);
+            const float f1 = btd::computeF1Score(pred, target);
+            std::cout << "Known case: f1=" << f1 << std::endl;
+            check(near(f1, 2.0f * p * r / (p + r)), "F1 must follow the formula");
+            check(near(f1, 0.8602f), "F1 must be 0.8602");
+        }
+
+        // F1 stays in [0, 1] on soft predictions
+        {
+            const auto target = makeOneHot({0, 1, 2, 1}, 3);
+            const auto pred = makeTensor(4, 3, {
+                0.5f, 0.3f, 0.2f,
+                0.1f, 0.6f, 0.3f,
+                0.4f, 0.4f, 0.2f,
+                0.2f, 0.2f, 0.6f
+            });
+            const float f1 = btd::computeF1Score(pred, target);
+            std::cout << "Soft predictions: f1=" << f1 << std::endl;
+            check(f1 >= 0.0f && f1 <= 1.0f, "F1 must be in [0, 1]");
+        }
+
         std::cout << "[PASS] test_metrics" << std::endl;
         return 0;
     } catch (const std::exception& e) {
