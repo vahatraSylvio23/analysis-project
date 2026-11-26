@@ -164,6 +164,41 @@ int main() {
             std::cout << "[OK] same metrics with batches of 4 + 2" << std::endl;
         }
 
+        // B8 - Test 3: overfitting on a tiny dataset
+        // 10 samples, 10 classes, 20 epochs -> accuracy must exceed 80%
+        {
+            btd::Dataset dataset(10, 10);
+            auto rawBatches = dataset.getAllBatches(10);
+
+            std::vector<std::pair<btd::Tensor, btd::Tensor>> batches;
+            for (const auto& [images, labels] : rawBatches) {
+                const size_t n = images.shape()[0];
+                batches.emplace_back(images.reshape({n, images.size() / n}), labels);
+            }
+
+            btd::Sequential model;
+            model.addLayer(std::make_shared<btd::Linear>(32 * 32 * 3, 10));
+            model.addLayer(std::make_shared<btd::Softmax>());
+            btd::CrossEntropyLoss loss;
+            btd::SGD optimizer(0.01f);
+            btd::Trainer trainer(&model, &loss, &optimizer);
+
+            float firstLoss = 0.0f;
+            float lastLoss = 0.0f;
+            for (int epoch = 0; epoch < 20; ++epoch) {
+                lastLoss = trainer.trainEpoch(batches);
+                if (epoch == 0) {
+                    firstLoss = lastLoss;
+                }
+            }
+
+            const btd::TrainingMetrics m = trainer.evaluate(batches);
+            std::cout << "Overfit (10 samples, 20 epochs): loss " << firstLoss << " -> "
+                      << lastLoss << ", accuracy=" << m.accuracy << std::endl;
+            check(lastLoss < firstLoss, "loss must decrease while overfitting");
+            check(m.accuracy > 0.8f, "accuracy must be > 80% after 20 epochs on 10 samples");
+        }
+
         std::cout << "[PASS] test_trainer" << std::endl;
         return 0;
     } catch (const std::exception& e) {
