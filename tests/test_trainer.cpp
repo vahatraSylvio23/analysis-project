@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <memory>
@@ -96,6 +97,71 @@ int main() {
             std::cout << "Mock dataset loss: " << epochLoss << std::endl;
             check(std::isfinite(epochLoss), "loss must not be NaN/Inf");
             check(epochLoss > 0.0f, "loss must be positive");
+        }
+
+        // B7 - evaluate()
+
+        // Empty dataset -> zero metrics
+        {
+            btd::Sequential model;
+            btd::CrossEntropyLoss loss;
+            btd::SGD optimizer(0.1f);
+            btd::Trainer trainer(&model, &loss, &optimizer);
+            const btd::TrainingMetrics m = trainer.evaluate({});
+            check(m.loss == 0.0f && m.accuracy == 0.0f, "empty evaluate must give zeros");
+            std::cout << "[OK] evaluate on empty dataset" << std::endl;
+        }
+
+        // Metrics are valid after training (accuracy, precision, recall, f1 in [0, 1], loss > 0)
+        {
+            btd::Sequential model;
+            model.addLayer(std::make_shared<btd::Linear>(4, 3));
+            model.addLayer(std::make_shared<btd::Softmax>());
+            btd::CrossEntropyLoss loss;
+            btd::SGD optimizer(0.5f);
+            btd::Trainer trainer(&model, &loss, &optimizer);
+
+            auto batches = makeToyBatches();
+            for (int epoch = 0; epoch < 200; ++epoch) {
+                trainer.trainEpoch(batches);
+            }
+
+            const btd::TrainingMetrics m = trainer.evaluate(batches);
+            std::cout << "Metrics: loss=" << m.loss << " acc=" << m.accuracy
+                      << " prec=" << m.precision << " rec=" << m.recall
+                      << " f1=" << m.f1_score << std::endl;
+            check(m.loss > 0.0f && std::isfinite(m.loss), "loss must be > 0 and finite");
+            check(m.accuracy >= 0.0f && m.accuracy <= 1.0f, "accuracy must be in [0, 1]");
+            check(m.precision >= 0.0f && m.precision <= 1.0f, "precision must be in [0, 1]");
+            check(m.recall >= 0.0f && m.recall <= 1.0f, "recall must be in [0, 1]");
+            check(m.f1_score >= 0.0f && m.f1_score <= 1.0f, "f1 must be in [0, 1]");
+            check(m.accuracy > 0.99f, "a trained model must classify the toy data correctly");
+
+            // evaluate() must not change the model (no backward, no optimizer step)
+            const btd::TrainingMetrics again = trainer.evaluate(batches);
+            check(again.loss == m.loss && again.accuracy == m.accuracy,
+                  "evaluate must not modify the model");
+            std::cout << "[OK] evaluate leaves the model unchanged" << std::endl;
+
+            // Splitting the data into several unequal batches must not change the result
+            const auto& inputs = batches[0].first;
+            const auto& targets = batches[0].second;
+            auto slice = [&](size_t from, size_t count) {
+                btd::Tensor in({count, inputs.shape()[1]});
+                btd::Tensor tg({count, targets.shape()[1]});
+                std::copy(inputs.data() + from * inputs.shape()[1],
+                          inputs.data() + (from + count) * inputs.shape()[1], in.data());
+                std::copy(targets.data() + from * targets.shape()[1],
+                          targets.data() + (from + count) * targets.shape()[1], tg.data());
+                return std::make_pair(in, tg);
+            };
+            std::vector<std::pair<btd::Tensor, btd::Tensor>> split = {slice(0, 4), slice(4, 2)};
+            const btd::TrainingMetrics s = trainer.evaluate(split);
+            check(std::fabs(s.loss - m.loss) < 1e-5f, "loss must not depend on batching");
+            check(std::fabs(s.accuracy - m.accuracy) < 1e-6f, "accuracy must not depend on batching");
+            check(std::fabs(s.precision - m.precision) < 1e-6f, "precision must not depend on batching");
+            check(std::fabs(s.recall - m.recall) < 1e-6f, "recall must not depend on batching");
+            std::cout << "[OK] same metrics with batches of 4 + 2" << std::endl;
         }
 
         std::cout << "[PASS] test_trainer" << std::endl;
