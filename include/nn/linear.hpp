@@ -21,6 +21,8 @@ public:
     Tensor forward(const Tensor& input) override;
     Tensor backward(const Tensor& gradOutput) override;
     std::string getName() const override;
+    std::vector<Tensor*> getParameters() override;
+    std::vector<Tensor> getGradients() const override;
     
     /**
      * @brief Get weights tensor

@@ -84,6 +84,14 @@ std::string Linear::getName() const {
     return "Linear";
 }
 
+std::vector<Tensor*> Linear::getParameters() {
+    return {&mWeights, &mBias};
+}
+
+std::vector<Tensor> Linear::getGradients() const {
+    return {mWeightGrad, mBiasGrad};
+}
+
 Tensor& Linear::getWeights() {
     return mWeights;
 }

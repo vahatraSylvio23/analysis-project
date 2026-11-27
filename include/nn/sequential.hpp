@@ -37,6 +37,16 @@ public:
      * @return Number of layers in the model
      */
     size_t getNumLayers() const;
+
+    /**
+     * @brief Collect the trainable parameters of all layers
+     */
+    std::vector<Tensor*> getParameters();
+
+    /**
+     * @brief Collect the gradients of all layers (same order as getParameters())
+     */
+    std::vector<Tensor> getGradients() const;
     
 private:
     std::vector<std::shared_ptr<Layer>> mLayers;
