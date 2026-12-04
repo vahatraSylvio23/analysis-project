@@ -17,6 +17,7 @@ This project implements a deep learning framework entirely in C++, designed to c
 - **C++20** or later
 - **CMake** 3.20 or later
 - A modern C++ compiler (GCC, Clang, or MSVC)
+- **libjpeg** and **libpng** development libraries for image decoding
 
 ## Building the Project
 
@@ -133,7 +134,8 @@ The project is configured with:
 
 ### Dependencies
 
-**None** - This project uses only standard C++ libraries.
+The core implementation uses the standard C++ library. Image loading requires
+libjpeg and libpng.
 
 ## Development Status
 

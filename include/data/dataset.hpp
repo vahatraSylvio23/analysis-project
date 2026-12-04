@@ -35,7 +35,8 @@ public:
     /**
      * @brief Get a batch of samples by indices
      * @param indices Vector of sample indices
-     * @return Pair of (images_tensor, labels_tensor)
+     * @return Pair of (images_tensor [batch, channels, height, width],
+     *                  labels_tensor [batch, classes])
      */
     std::pair<Tensor, Tensor> getBatch(const std::vector<int>& indices);
     
@@ -88,7 +89,7 @@ private:
     void _generateSyntheticData(int numSamples, int numClasses);
     
     std::string mDataDir;
-    std::vector<Tensor> mImages;        // [num_samples, 32, 32, 3]
+    std::vector<Tensor> mImages;        // Individual images: [height, width, channels]
     std::vector<Tensor> mLabels;        // [num_samples, num_classes] one-hot
     int mNumClasses = 10;
 };

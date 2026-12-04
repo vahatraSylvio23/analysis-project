@@ -4,6 +4,9 @@ cmake-build-*/
 out/
 Testing/
 tests/Testing/
+archive/Testing/
+archive/Training/
+
 
 # Compiled artifacts
 *.o

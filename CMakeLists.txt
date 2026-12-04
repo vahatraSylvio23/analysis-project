@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
 project(BrainTumorDetection VERSION 1.0.0 LANGUAGES CXX)
 
+find_package(JPEG REQUIRED)
+find_package(PNG REQUIRED)
+
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -88,6 +91,7 @@ add_library(btd_core STATIC ${LIBRARY_SOURCES})
 target_include_directories(btd_core PUBLIC
     ${PROJECT_SOURCE_DIR}/include
 )
+target_link_libraries(btd_core PUBLIC JPEG::JPEG PNG::PNG)
 
 # ========================
 # Executable Targets
@@ -117,6 +121,7 @@ set(TEST_SOURCES
     tests/test_conv2d.cpp
     tests/test_relu.cpp
     tests/test_maxpool2d.cpp
+    tests/test_flatten.cpp
     tests/test_training.cpp
     tests/test_trainer.cpp    
     tests/test_metrics.cpp
