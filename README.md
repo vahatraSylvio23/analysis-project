@@ -80,17 +80,29 @@ brain-tumor-detection/
 ./build/bin/train
 ```
 
+Training saves the model with the lowest validation loss to
+`models/checkpoints/best_model.bin` and restores that checkpoint before the
+final held-out test evaluation.
+
 ### Prediction
 
 ```bash
 ./build/bin/predict <image_path>
 ```
 
+An optional second argument selects a checkpoint:
+`./build/bin/predict <image_path> [checkpoint_path]`.
+
 ### Evaluation
 
 ```bash
 ./build/bin/evaluate
 ```
+
+Optional arguments are
+`./build/bin/evaluate [checkpoint_path] [test_directory] [results_json]`.
+Evaluation validates the dataset class order against checkpoint metadata and
+writes measured metrics and a confusion matrix to `models/results/evaluation_results.json`.
 
 ### Running Tests
 
@@ -137,16 +149,6 @@ The project is configured with:
 The core implementation uses the standard C++ library. Image loading requires
 libjpeg and libpng.
 
-## Development Status
-
-This is the initial project structure with minimal implementations. The framework is ready for:
-
-- Implementing actual neural network operations
-- Adding image processing capabilities
-- Implementing training loops
-- Adding dataset handling
-- Integrating with image libraries (optional)
-
 ## Building Options
 
 ### With different build types:
@@ -185,12 +187,9 @@ make
 
 ## Future Enhancements
 
-- Implement actual neural network computations
-- Add image processing libraries (e.g., OpenCV)
 - Implement batch processing
 - Add multi-threaded training
 - GPU acceleration support
-- Model serialization/deserialization
 
 ---
 

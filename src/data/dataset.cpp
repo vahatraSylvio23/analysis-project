@@ -20,6 +20,13 @@ Dataset::Dataset(const std::string& dataDir)
 // Constructor for synthetic/mock dataset
 Dataset::Dataset(int numSamples, int numClasses)
     : mDataDir(""), mNumClasses(numClasses) {
+    if (numSamples < 0 || numClasses <= 0) {
+        throw std::invalid_argument("Synthetic dataset dimensions must be positive");
+    }
+    mClassNames.reserve(static_cast<size_t>(numClasses));
+    for (int classIndex = 0; classIndex < numClasses; ++classIndex) {
+        mClassNames.push_back("class_" + std::to_string(classIndex));
+    }
     _generateSyntheticData(numSamples, numClasses);
 }
 
@@ -70,7 +77,12 @@ void Dataset::load() {
 
     std::vector<Tensor> images;
     std::vector<Tensor> labels;
+    std::vector<std::string> classNames;
     const int classCount = static_cast<int>(classDirectories.size());
+    classNames.reserve(classDirectories.size());
+    for (const fs::path& classDirectory : classDirectories) {
+        classNames.push_back(classDirectory.filename().string());
+    }
 
     for (size_t classIndex = 0; classIndex < classDirectories.size(); ++classIndex) {
         std::vector<fs::path> imagePaths;
@@ -114,6 +126,7 @@ void Dataset::load() {
 
     mImages = std::move(images);
     mLabels = std::move(labels);
+    mClassNames = std::move(classNames);
     mNumClasses = classCount;
 }
 
@@ -197,6 +210,9 @@ std::tuple<Dataset, Dataset, Dataset> Dataset::splitInto(float trainRatio, float
     train_set.mNumClasses = mNumClasses;
     val_set.mNumClasses = mNumClasses;
     test_set.mNumClasses = mNumClasses;
+    train_set.mClassNames = mClassNames;
+    val_set.mClassNames = mClassNames;
+    test_set.mClassNames = mClassNames;
     
     std::vector<int> indices(mImages.size());
     std::iota(indices.begin(), indices.end(), 0);

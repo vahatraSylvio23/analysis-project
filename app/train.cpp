@@ -20,6 +20,8 @@
 #include "nn/flatten.hpp"
 #include "nn/linear.hpp"
 #include "nn/softmax.hpp"
+#include "nn/brain_tumor_model.hpp"
+#include "nn/model_checkpoint.hpp"
 #include "loss/cross_entropy.hpp"
 #include "optim/sgd.hpp"
 #include "training/trainer.hpp"
@@ -131,29 +133,6 @@ struct JsonConfig {
 /**
  * @brief Build Sequential model from config architecture
  */
-Sequential buildModelFromConfig(const JsonConfig& cfg) {
-    Sequential model;
-    int in_channels = cfg.input_channels;
-    
-    // Hardcoded architecture matching cnn_config.json for now
-    // TODO: Dynamic parsing from architecture array
-    model.addLayer(std::make_shared<Conv2D>(in_channels, 32, 3, 1, 1));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<MaxPool2D>(2, 2));
-    
-    model.addLayer(std::make_shared<Conv2D>(32, 64, 3, 1, 1));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<MaxPool2D>(2, 2));
-    
-    model.addLayer(std::make_shared<Flatten>());
-    model.addLayer(std::make_shared<Linear>(64 * 8 * 8, 128));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<Linear>(128, cfg.num_classes));
-    model.addLayer(std::make_shared<Softmax>());
-    
-    return model;
-}
-
 int main(int argc, char* argv[]) {
     try {
         if (argc > 4) {
@@ -204,8 +183,10 @@ int main(int argc, char* argv[]) {
         }
 
         const size_t numClasses = fullTrainingSet.getLabels().front().size();
-        if (numClasses == 0 || testSet.getLabels().front().size() != numClasses) {
-            throw std::runtime_error("Training and testing class counts do not match");
+        if (numClasses == 0 ||
+            testSet.getClassNames() != fullTrainingSet.getClassNames()) {
+            throw std::runtime_error(
+                "Training and testing class names/order do not match");
         }
         cfg.num_classes = static_cast<int>(numClasses);
         Logger::info("Loaded " + std::to_string(fullTrainingSet.getSize()) +
@@ -226,10 +207,16 @@ int main(int argc, char* argv[]) {
 
         // 3. Build the configured model with the dataset's class count
         Logger::info("\n3️⃣  Building model for the dataset...");
-        Sequential model = buildModelFromConfig(cfg);
+        Sequential model = buildBrainTumorModel(static_cast<size_t>(cfg.num_classes));
         Logger::info("Model created successfully (" +
                      std::to_string(model.getNumLayers()) + " layers, " +
                      std::to_string(cfg.num_classes) + " output classes)");
+
+        const ModelCheckpointMetadata checkpointMetadata{
+            "brain_tumor_cnn_v1", 3, 32, 32, fullTrainingSet.getClassNames()};
+        const fs::path checkpointPath =
+            configPath.parent_path().parent_path() / "checkpoints" / "best_model.bin";
+        Logger::info("Best model checkpoint: " + checkpointPath.string());
         
         // 4. Create loss, optimizer, and trainer
         Logger::info("\n4️⃣  Creating CrossEntropyLoss + SGD optimizer...");
@@ -267,6 +254,9 @@ int main(int argc, char* argv[]) {
             if (validationMetrics.loss < bestValidationLoss) {
                 bestValidationLoss = validationMetrics.loss;
                 bestEpoch = epoch + 1;
+                saveModelCheckpoint(checkpointPath.string(), model, checkpointMetadata);
+                Logger::info("Saved best checkpoint at epoch " +
+                             std::to_string(bestEpoch));
             }
 
             Logger::info("Epoch " + std::to_string(epoch + 1) + "/" +
@@ -280,9 +270,12 @@ int main(int argc, char* argv[]) {
                      " final loss=" + std::to_string(finalTrainLoss) +
                      " best validation loss=" + std::to_string(bestValidationLoss) +
                      " at epoch " + std::to_string(bestEpoch));
-        Logger::warning(
-            "The final test metrics are for the last epoch; checkpoint saving and "
-            "best-epoch restoration are not implemented yet.");
+        if (bestEpoch == 0) {
+            throw std::runtime_error("Training completed without a valid best checkpoint");
+        }
+        loadModelCheckpoint(checkpointPath.string(), model,
+                            checkpointMetadata.classNames);
+        Logger::info("Restored best checkpoint from epoch " + std::to_string(bestEpoch));
 
         // 6. Evaluate the held-out test set once after training
         Logger::info("\n7️⃣  Final Evaluation on Test Set...");

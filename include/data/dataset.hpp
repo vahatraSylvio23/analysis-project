@@ -84,6 +84,7 @@ public:
      * @brief Get labels vector
      */
     const std::vector<Tensor>& getLabels() const { return mLabels; }
+    const std::vector<std::string>& getClassNames() const { return mClassNames; }
     
 private:
     void _generateSyntheticData(int numSamples, int numClasses);
@@ -91,6 +92,7 @@ private:
     std::string mDataDir;
     std::vector<Tensor> mImages;        // Individual images: [height, width, channels]
     std::vector<Tensor> mLabels;        // [num_samples, num_classes] one-hot
+    std::vector<std::string> mClassNames;
     int mNumClasses = 10;
 };
 

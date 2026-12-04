@@ -176,8 +176,10 @@ Output: 10 class probabilities
 The executable loads the configured class-folder dataset, reports actual
 training loss and validation metrics for each configured epoch, and evaluates
 the separate testing directory once at the end. Exact counts and metric values
-depend on the dataset and training run. Model checkpoint save/restore is not
-implemented yet.
+depend on the dataset and training run. The lowest-validation-loss weights are
+saved to `models/checkpoints/best_model.bin` and restored before final testing.
+Checkpoints include the architecture identifier, input shape, ordered class
+names, parameter shapes, and parameter values.
 
 ---
 
@@ -622,8 +624,8 @@ JSON-based configuration for model architecture.
 8. Evaluates once on the held-out testing directory
 9. Logs measured metrics to console
 
-The test directory is not used for training or validation. Checkpoint saving and
-restoring the best validation epoch are not implemented yet.
+The test directory is not used for training or validation. The best validation
+checkpoint is saved and restored before the held-out test evaluation.
 
 The output reports measured training loss and validation loss/accuracy/precision/
 recall/F1 per epoch, followed by the same metrics on the held-out test data.
@@ -677,7 +679,7 @@ recall/F1 per epoch, followed by the same metrics on the held-out test data.
 
 **What it does:**
 1. Loads model from checkpoint
-2. Loads and preprocesses image (or generates synthetic test image)
+2. Loads and resizes the supplied image to the model input shape
 3. Runs inference
 4. Displays predicted class and confidence
 5. Shows top-5 predictions

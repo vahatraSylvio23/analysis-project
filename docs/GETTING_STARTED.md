@@ -165,8 +165,9 @@ directory above the current working directory).
 
 The app prints the number of images loaded, the training/validation split, actual
 training loss and validation metrics for every configured epoch, followed by
-metrics measured once on the held-out testing directory. It does not save or
-restore model checkpoints yet, so the final test metrics are for the last epoch.
+metrics measured once on the held-out testing directory. It saves the model
+with the lowest validation loss to `models/checkpoints/best_model.bin` and
+restores that checkpoint before the final test evaluation.
 
 ---
 
@@ -175,52 +176,12 @@ restore model checkpoints yet, so the final test metrics are for the last epoch.
 ### Evaluate on Test Set
 
 ```bash
-./bin/evaluate
+./bin/evaluate [checkpoint_path] [test_directory] [results_json]
 ```
-
-**Expected Output:**
-
-```
-=== Brain Tumor Detection - Evaluation (C11 Enhanced) ===
-
-1️⃣  Loading model from checkpoint...
-   ✓ Model loaded (11 layers)
-
-2️⃣  Loading config...
-   ✓ Config loaded
-
-3️⃣  Loading test dataset...
-   ✓ Test dataset loaded (250 samples)
-
-4️⃣  Running evaluation...
-   Evaluating on 8 batches...
-   ✓ Evaluation complete
-
-5️⃣  Test Set Results:
-   ┌─────────────────────────────────────────┐
-   │         EVALUATION METRICS              │
-   ├─────────────────────────────────────────┤
-   │ Loss:                 2.293000          │
-   │ Accuracy:            0.100000          │
-   │ Precision:           0.100000          │
-   │ Recall:              0.100000          │
-   │ F1-Score:            0.100000          │
-   └─────────────────────────────────────────┘
-
-6️⃣  Confusion Matrix (10x10):
-   ┌──────────────────────────────────────────────────────────────────┐
-   │ Predicted →  |  C0  C1  C2  C3  C4  C5  C6  C7  C8  C9           │
-   │ Actual ↓     |                                                   │
-   │ Class0       | 10   1   1   1   1   1   1   1   1   1            │
-   │ Class1       |  1  10   1   1   1   1   1   1   1   1            │
-   ...
-   └──────────────────────────────────────────────────────────────────┘
-
-7️⃣  Exporting results to JSON...
-   ✓ Results saved to ../models/results/evaluation_results.json
-
-✅ CARD C11: Evaluation Complete!
-```
+The application loads the real class-folder test dataset, checks its class
+ordering against the checkpoint, reports measured metrics, and writes measured
+metrics and a confusion matrix to `models/results/evaluation_results.json` by
+default.
 
 ---
 
@@ -229,54 +190,10 @@ restore model checkpoints yet, so the final test metrics are for the last epoch.
 ### Single Image Prediction
 
 ```bash
-# Generate synthetic test image (since real images not included)
-./bin/predict
-
-# Or with a specific image (if you have one)
-./bin/predict /path/to/brain_scan.ppm
+./bin/predict <image_path> [checkpoint_path]
 ```
-
-**Expected Output:**
-
-```
-=== Brain Tumor Detection - Prediction Mode (C12 Enhanced) ===
-
-1️⃣  Loading model from checkpoint...
-   ✓ Model loaded (11 layers)
-
-2️⃣  Loading image...
-   Generating synthetic test image...
-
-3️⃣  Preprocessing image...
-   ✓ Image preprocessed (normalized)
-
-4️⃣  Preparing batch...
-   ✓ Batch prepared (1 sample)
-
-5️⃣  Running inference...
-   ✓ Inference complete
-
-7️⃣  Prediction Results:
-   ┌──────────────────────────────────────────┐
-   │          PREDICTION RESULTS              │
-   ├──────────────────────────────────────────┤
-   │ Predicted Class:  1 (Glioma)            │
-   │ Confidence:       75%                    │
-   └──────────────────────────────────────────┘
-
-8️⃣  Top-5 Predictions:
-   ┌─────┬──────────────────────┬────────────┐
-   │ Rank│ Class                │ Confidence │
-   ├─────┼──────────────────────┼────────────┤
-   │ 1   │ Glioma               │ 75.00%    │
-   │ 2   │ Meningioma           │ 10.00%    │
-   │ 3   │ Pituitary            │ 8.00%     │
-   │ 4   │ Normal               │ 5.00%     │
-   │ 5   │ Class4               │ 0.20%     │
-   └─────┴──────────────────────┴────────────┘
-
-✅ CARD C12: Prediction Complete!
-```
+The application requires a real image and trained checkpoint; the checkpoint's
+ordered class names are used for the displayed top-five predictions.
 
 ---
 

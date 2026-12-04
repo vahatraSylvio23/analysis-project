@@ -49,6 +49,8 @@ set(NN_SOURCES
     src/nn/linear.cpp
     src/nn/softmax.cpp
     src/nn/sequential.cpp
+    src/nn/brain_tumor_model.cpp
+    src/nn/model_checkpoint.cpp
 )
 
 # Loss function sources
@@ -123,6 +125,7 @@ set(TEST_SOURCES
     tests/test_maxpool2d.cpp
     tests/test_flatten.cpp
     tests/test_training.cpp
+    tests/test_model_checkpoint.cpp
     tests/test_trainer.cpp    
     tests/test_metrics.cpp
     tests/test_loss.cpp
