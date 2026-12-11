@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+
+% Set margins to 2.5cm
+\geometry{margin=2.5cm}
+
+% Set line spacing to 1.5
+\onehalfspacing
+
+% Document metadata
+\title{Fondamentaux Mathématiques des Réseaux de Neurones Convolutifs pour la Détection de Tumeurs Cérébrales}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+La détection des tumeurs cérébrales à partir de données d'imagerie médicale représente une application critique de l'apprentissage profond. Les réseaux de neurones convolutifs (CNN) se sont imposés comme l'architecture principale pour cette tâche en raison de leur capacité à apprendre des représentations hiérarchiques de caractéristiques à partir de données d'imagerie haute dimension. Ce document présente les concepts mathématiques fondamentaux sous-jacents les architectures CNN, l'ensemble du pipeline d'entraînement, et leur justification théorique dans le contexte de la classification de tumeurs cérébrales.
+
+\section{Représentations de Tenseurs et Opérations}
+
+\subsection{Fondamentaux de l'Algèbre Tensorielle}
+
+Un tenseur $\mathcal{T}$ est un tableau multidimensionnel dont les éléments sont indexés par plusieurs indices. Dans le contexte de l'imagerie médicale et des réseaux de neurones, nous travaillons principalement avec des tenseurs à quatre dimensions pour les données d'images par batch et des tenseurs à deux dimensions pour les matrices de poids.
+
+Pour un batch d'images médicales, nous représentons l'entrée en tant que tenseur $\mathbf{X} \in \mathbb{R}^{B \times C_{\text{in}} \times H \times W}$, où :
+\begin{align}
+B &\text{ désigne la taille du batch (nombre d'échantillons par itération d'entraînement),} \\
+C_{\text{in}} &\text{ désigne le nombre de canaux d'entrée (p. ex., } 1 \text{ pour IRM en niveaux de gris),} \\
+H, W &\text{ désignent les dimensions spatiales hauteur et largeur.}
+\end{align}
+
+L'élément $X_{b,c,h,w}$ représente la valeur d'intensité à l'index de batch $b$, au canal $c$, et aux coordonnées spatiales $(h, w)$.
+
+De même, les tenseurs de poids et les cartes de caractéristiques sont représentés en tant que tableaux multidimensionnels avec des dimensions compatibles pour les opérations suivantes. La fonction d'activation transforme élément-wise : étant donné un tenseur $\mathcal{T}$, l'activation $\sigma(\mathcal{T})$ applique la fonction scalaire $\sigma$ à chaque élément, ce qui donne un tenseur de forme identique.
+
+\subsection{Opérations Tensoriques et Normes}
+
+Pour les tenseurs $\mathbf{A}, \mathbf{B} \in \mathbb{R}^{B \times C \times H \times W}$, la norme de Frobenius est définie comme :
+\begin{equation}
+\|\mathbf{A}\|_F = \sqrt{\sum_{b=1}^{B} \sum_{c=1}^{C} \sum_{h=1}^{H} \sum_{w=1}^{W} A_{b,c,h,w}^2}
+\end{equation}
+
+Les opérations de contraction tensorique sont fondamentales. La somme des produits élément-wise entre tenseurs réduit la dimensionnalité. Pour la régularisation des poids, nous employons couramment la norme $L_2$ des tenseurs de poids aplatis.
+
+\section{Opération de Convolution}
+
+\subsection{Définition Mathématique}
+
+L'opération de convolution est la pierre angulaire des architectures CNN. Pour une entrée monocanale $X \in \mathbb{R}^{H \times W}$ et un filtre $F \in \mathbb{R}^{K_h \times K_w}$ (où $K_h$ et $K_w$ sont les dimensions du filtre), la convolution bidimensionnelle produit une sortie $Y \in \mathbb{R}^{H_{\text{out}} \times W_{\text{out}}}$ définie comme :
+
+\begin{equation}
+Y_{h,w} = \sum_{i=0}^{K_h-1} \sum_{j=0}^{K_w-1} X_{h+i, w+j} \cdot F_{i,j} + b
+\end{equation}
+
+où $b$ est un terme de biais scalaire, et les indices sont contraints par la région de convolution valide.
+
+Pour les entrées multicanales, la convolution se généralise. Étant donné l'entrée $\mathbf{X} \in \mathbb{R}^{C_{\text{in}} \times H \times W}$ et $C_{\text{out}}$ filtres chacun de forme $C_{\text{in}} \times K_h \times K_w$, la sortie est $\mathbf{Y} \in \mathbb{R}^{C_{\text{out}} \times H_{\text{out}} \times W_{\text{out}}}$ où :
+
+\begin{equation}
+Y_{c,h,w} = \sum_{c'=0}^{C_{\text{in}}-1} \sum_{i=0}^{K_h-1} \sum_{j=0}^{K_w-1} X_{c',h+i,w+j} \cdot F_{c,c',i,j} + b_c
+\end{equation}
+
+Les dimensions de sortie satisfont :
+\begin{equation}
+H_{\text{out}} = \left\lfloor \frac{H + 2p - K_h}{s} \right\rfloor + 1, \quad W_{\text{out}} = \left\lfloor \frac{W + 2p - K_w}{s} \right\rfloor + 1
+\end{equation}
+
+où $p$ désigne le padding et $s$ désigne le stride (taille du pas du déplacement du filtre).
+
+\subsection{Convolution en tant que Détecteur de Caractéristiques}
+
+L'opération de convolution peut être interprétée comme un détecteur de caractéristiques apprenable. Les valeurs des filtres sont optimisées lors de l'entraînement pour détecter les caractéristiques pertinentes pour la classification des tumeurs cérébrales. Les couches initiales apprennent des motifs spatiaux de bas niveau (bords, textures), tandis que les couches plus profondes apprennent des caractéristiques sémantiques de haut niveau (morphologie tumorale, structures anatomiques). Cet apprentissage hiérarchique des caractéristiques est central pour l'efficacité des CNN dans les tâches d'imagerie médicale.
+
+\section{Couches Linéaires et Connexions Denses}
+
+Après les opérations de convolution et de pooling qui réduisent les dimensions spatiales, les cartes de caractéristiques aplaties sont traitées par les couches entièrement connectées (denses). Une transformation linéaire est définie comme :
+
+\begin{equation}
+\mathbf{z} = \mathbf{W} \mathbf{x} + \mathbf{b}
+\end{equation}
+
+où $\mathbf{x} \in \mathbb{R}^{n_{\text{in}}}$ est le vecteur d'entrée, $\mathbf{W} \in \mathbb{R}^{n_{\text{out}} \times n_{\text{in}}}$ est la matrice de poids, $\mathbf{b} \in \mathbb{R}^{n_{\text{out}}}$ est le vecteur de biais, et $\mathbf{z} \in \mathbb{R}^{n_{\text{out}}}$ est la sortie.
+
+Pour les entrées par batch $\mathbf{X} \in \mathbb{R}^{B \times n_{\text{in}}}$, l'opération linéaire par batch devient :
+
+\begin{equation}
+\mathbf{Z} = \mathbf{X} \mathbf{W}^{\top} + \mathbf{1}_B \mathbf{b}^{\top}
+\end{equation}
+
+où $\mathbf{Z} \in \mathbb{R}^{B \times n_{\text{out}}}$ et $\mathbf{1}_B$ est un vecteur colonne d'uns.
+
+Dans les réseaux de détection de tumeurs cérébrales, les couches linéaires mappent les représentations de caractéristiques apprises aux sorties spécifiques à la classe. Pour la classification binaire (tumeur versus non-tumeur), la couche linéaire finale projette généralement vers deux dimensions, une par classe.
+
+\section{Fonctions d'Activation}
+
+Les fonctions d'activation introduisent la non-linéarité dans les réseaux de neurones, ce qui leur permet d'approximer des fonctions non-linéaires arbitraires. Sans fonctions d'activation, l'empilement de transformations linéaires produirait une seule transformation linéaire équivalente, limitant gravement l'expressivité.
+
+\subsection{Unité Linéaire Rectifiée (ReLU)}
+
+L'activation ReLU est définie élément-wise comme :
+
+\begin{equation}
+\text{ReLU}(x) = \max(0, x) = \begin{cases} x & \text{si } x > 0 \\ 0 & \text{sinon} \end{cases}
+\end{equation}
+
+Sa dérivée par rapport à son entrée est :
+
+\begin{equation}
+\frac{\partial \text{ReLU}}{\partial x} = \begin{cases} 1 & \text{si } x > 0 \\ 0 & \text{si } x < 0 \end{cases}
+\end{equation}
+
+ReLU est efficace sur le plan informatique et présente une bonne dynamique d'entraînement. Elle est couramment utilisée dans les couches cachées des CNN d'imagerie médicale.
+
+\subsection{Activation Softmax}
+
+Pour la classification multiclasse, la fonction softmax transforme un vecteur de logits réels en une distribution de probabilité :
+
+\begin{equation}
+\text{softmax}(\mathbf{z})_i = \frac{\exp(z_i)}{\sum_{j=1}^{K} \exp(z_j)}
+\end{equation}
+
+où $\mathbf{z} = (z_1, \ldots, z_K)$ est le vecteur de logits de classe et $K$ est le nombre de classes. Pour la détection de tumeurs cérébrales, la sortie softmax à la couche finale fournit des probabilités de classe dont la somme est égale à 1, permettant une prise de décision basée sur les probabilités avec des principes.
+
+\section{Fonction de Coût Cross-Entropie}
+
+La perte cross-entropie quantifie la divergence entre les probabilités de classe prédites et les vraies étiquettes, servant de fonction objective pour l'optimisation.
+
+\subsection{Cross-Entropie Catégorique}
+
+Pour un seul échantillon avec la vraie étiquette $y \in \{1, 2, \ldots, K\}$ et la distribution de probabilité prédite $\hat{\mathbf{p}} = (\hat{p}_1, \ldots, \hat{p}_K)$, la perte cross-entropie catégorique est :
+
+\begin{equation}
+\mathcal{L}(y, \hat{\mathbf{p}}) = -\sum_{i=1}^{K} y_i \log(\hat{p}_i)
+\end{equation}
+
+où $\mathbf{y}$ est le vecteur d'étiquette vrai encodé en one-hot : $y_i = 1$ si l'échantillon appartient à la classe $i$, et $y_i = 0$ sinon.
+
+Pour un batch de $B$ échantillons, la perte du batch est :
+
+\begin{equation}
+\mathcal{L}_{\text{batch}} = \frac{1}{B} \sum_{b=1}^{B} \mathcal{L}(y^{(b)}, \hat{\mathbf{p}}^{(b)})
+\end{equation}
+
+Cette moyenne garantit que l'amplitude de la perte est indépendante de la taille du batch, facilitant la sélection stable du taux d'apprentissage.
+
+\subsection{Interprétation Théorique de l'Information}
+
+La cross-entropie peut être comprise comme le nombre attendu de bits requis pour encoder un échantillon de la distribution vraie à l'aide d'un code optimisé pour la distribution prédite. Lorsque la distribution prédite correspond exactement à la distribution vraie, la cross-entropie atteint son minimum théorique (l'entropie de la distribution vraie). La perte diminue à mesure que les prédictions deviennent plus confiantes et précises, fournissant un signal de gradient continu pour l'optimisation.
+
+\section{Optimisation par Descente de Gradient Stochastique}
+
+\subsection{Fondamentaux de la Descente de Gradient}
+
+L'objectif lors de l'entraînement est de minimiser la fonction de perte sur l'ensemble de données d'entraînement. La perte $\mathcal{L}(\boldsymbol{\theta})$ dépend du vecteur de paramètres $\boldsymbol{\theta}$ comprenant tous les poids et biais du réseau. La descente de gradient met à jour itérativement les paramètres dans la direction de la plus forte descente :
+
+\begin{equation}
+\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta \nabla_{\boldsymbol{\theta}} \mathcal{L}(\boldsymbol{\theta}_t)
+\end{equation}
+
+où $\eta > 0$ est le taux d'apprentissage et $\nabla_{\boldsymbol{\theta}} \mathcal{L}$ est le gradient de la perte par rapport aux paramètres.
+
+\subsection{Variante Stochastique et Mises à Jour par Mini-Batch}
+
+Le calcul des gradients sur l'ensemble complet de données d'entraînement à chaque itération est prohibitif sur le plan informatique pour les grands ensembles de données d'imagerie médicale. La descente de gradient stochastique (SGD) rapproche le gradient batch complet en utilisant un mini-batch sélectionné aléatoirement $\mathcal{B}$ :
+
+\begin{equation}
+\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta \frac{1}{|\mathcal{B}|} \sum_{(x,y) \in \mathcal{B}} \nabla_{\boldsymbol{\theta}} \ell(\mathbf{x}, y; \boldsymbol{\theta}_t)
+\end{equation}
+
+où $\ell(\mathbf{x}, y; \boldsymbol{\theta})$ est la perte pour un seul échantillon. Le gradient mini-batch est un estimateur sans biais du gradient batch complet, et la stochasticité fournit des bénéfices de régularisation qui améliorent la généralisation.
+
+\subsection{Taux d'Apprentissage et Convergence}
+
+Le taux d'apprentissage $\eta$ contrôle l'amplitude des mises à jour de paramètres. Un taux d'apprentissage trop élevé risque une divergence ; un taux d'apprentissage trop faible provoque une convergence excessivement lente. L'entraînement pratique emploie généralement des calendriers de taux d'apprentissage qui décroissent $\eta$ au fil du temps, permettant une exploration grossière au début de l'entraînement et un raffinement précis aux stades ultérieurs.
+
+\section{Algorithme de Rétropropagation}
+
+\subsection{Graphe de Calcul et Règle de la Chaîne}
+
+Un réseau de neurones peut être considéré comme une composition de fonctions. Pour un réseau avec $L$ couches, la sortie finale dépend des entrées par la chaîne :
+
+\begin{equation}
+\mathcal{L} = \ell(\mathbf{y}_L(\mathbf{y}_{L-1}(\cdots \mathbf{y}_1(\mathbf{x}; \boldsymbol{\theta}_1) \cdots; \boldsymbol{\theta}_{L-1}); \boldsymbol{\theta}_L)
+\end{equation}
+
+La rétropropagation applique la règle de la chaîne pour calculer les gradients efficacement. Le gradient de la perte par rapport aux paramètres de la couche $\ell$ est :
+
+\begin{equation}
+\frac{\partial \mathcal{L}}{\partial \boldsymbol{\theta}_\ell} = \frac{\partial \mathcal{L}}{\partial \mathbf{y}_L} \cdot \frac{\partial \mathbf{y}_L}{\partial \mathbf{y}_{L-1}} \cdots \frac{\partial \mathbf{y}_{\ell+1}}{\partial \mathbf{y}_\ell} \cdot \frac{\partial \mathbf{y}_\ell}{\partial \boldsymbol{\theta}_\ell}
+\end{equation}
+
+\subsection{Passes Avant et Arrière}
+
+La passe avant calcule les activations couche par couche, en stockant les valeurs intermédiaires :
+\begin{equation}
+\mathbf{a}_{t}^{(\ell)} = \mathbf{z}^{(\ell)} = \mathbf{W}^{(\ell)} \mathbf{h}_{t}^{(\ell-1)} + \mathbf{b}^{(\ell)}, \quad \mathbf{h}_{t}^{(\ell)} = \sigma(\mathbf{a}_{t}^{(\ell)})
+\end{equation}
+
+où $\mathbf{h}^{(\ell)}$ désigne l'activation à la couche $\ell$.
+
+La passe arrière propage les gradients de perte de la couche de sortie aux couches antérieures. Pour la couche $\ell$, nous calculons :
+
+\begin{equation}
+\boldsymbol{\delta}^{(\ell)} = \frac{\partial \mathcal{L}}{\partial \mathbf{a}^{(\ell)}} = \frac{\partial \mathcal{L}}{\partial \mathbf{h}^{(\ell)}} \odot \sigma'(\mathbf{a}^{(\ell)})
+\end{equation}
+
+où $\odot$ désigne la multiplication élément-wise et $\sigma'$ est la dérivée de la fonction d'activation.
+
+Les gradients par rapport aux poids et biais sont :
+
+\begin{equation}
+\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(\ell)}} = \boldsymbol{\delta}^{(\ell)} (\mathbf{h}^{(\ell-1)})^{\top}, \quad \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(\ell)}} = \boldsymbol{\delta}^{(\ell)}
+\end{equation}
+
+Le gradient par rapport à l'activation de la couche précédente est :
+
+\begin{equation}
+\frac{\partial \mathcal{L}}{\partial \mathbf{h}^{(\ell-1)}} = (\mathbf{W}^{(\ell)})^{\top} \boldsymbol{\delta}^{(\ell)}
+\end{equation}
+
+Ce gradient s'alimente à l'itération suivante du calcul arrière pour la couche $\ell-1$.
+
+\section{Algorithme Complet d'Entraînement}
+
+\subsection{Spécification Formelle}
+
+Le processus d'entraînement pour un détecteur de tumeurs cérébrales basé sur CNN suit l'algorithme ci-dessous. Soit $\mathcal{D}_{\text{train}}$ l'ensemble de données d'entraînement, $f_{\boldsymbol{\theta}}$ la fonction du réseau paramétrée par $\boldsymbol{\theta}$, et $\mathcal{L}$ la fonction de perte cross-entropie.
+
+\begin{algorithm}
+\caption{Entraînement CNN via SGD avec Rétropropagation}
+\label{alg:training}
+\begin{algorithmic}[1]
+\Require Ensemble de données d'entraînement $\mathcal{D}_{\text{train}}$, nombre d'époques $E$, taille du batch $B$, calendrier du taux d'apprentissage $\eta(t)$
+\Ensure Paramètres entraînés $\boldsymbol{\theta}^*$
+
+\State Initialiser les paramètres $\boldsymbol{\theta}_0$ en utilisant le schéma d'initialisation approprié
+\State $t \gets 0$ \Comment{compteur d'itération}
+
+\For{$e = 1$ à $E$}
+    \State Mélanger l'ensemble de données d'entraînement $\mathcal{D}_{\text{train}}$
+    \For{chaque mini-batch $\mathcal{B} \subset \mathcal{D}_{\text{train}}$ de taille $B$}
+        \State \textbf{Passe Avant :} Calculer la sortie du réseau et les activations intermédiaires
+        \For{chaque couche $\ell = 1$ à $L$}
+            \State $\mathbf{a}^{(\ell)} = \mathbf{W}^{(\ell)} \mathbf{h}^{(\ell-1)} + \mathbf{b}^{(\ell)}$
+            \State $\mathbf{h}^{(\ell)} = \sigma(\mathbf{a}^{(\ell)})$
+        \EndFor
+        \State Calculer la perte : $\mathcal{L}_{\text{batch}} = \frac{1}{B} \sum_{(\mathbf{x},y) \in \mathcal{B}} \ell(f_{\boldsymbol{\theta}}(\mathbf{x}), y)$
+        
+        \State \textbf{Passe Arrière :} Calculer les gradients via rétropropagation
+        \State $\boldsymbol{\delta}^{(L)} = \nabla_{\mathbf{h}^{(L)}} \mathcal{L}_{\text{batch}} \odot \sigma'(\mathbf{a}^{(L)})$
+        \For{chaque couche $\ell = L-1$ vers le bas jusqu'à $1$}
+            \State $\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(\ell)}} = \boldsymbol{\delta}^{(\ell)} (\mathbf{h}^{(\ell-1)})^{\top}$
+            \State $\frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(\ell)}} = \boldsymbol{\delta}^{(\ell)}$
+            \State $\boldsymbol{\delta}^{(\ell-1)} = (\mathbf{W}^{(\ell)})^{\top} \boldsymbol{\delta}^{(\ell)} \odot \sigma'(\mathbf{a}^{(\ell-1)})$
+        \EndFor
+        
+        \State \textbf{Mise à Jour des Paramètres :} Appliquer la règle de mise à jour SGD
+        \State $\boldsymbol{\theta}_t \gets \boldsymbol{\theta}_t - \eta(t) \nabla_{\boldsymbol{\theta}} \mathcal{L}_{\text{batch}}$
+        \State $t \gets t + 1$
+    \EndFor
+    
+    \State Évaluer sur l'ensemble de validation (critère facultatif d'arrêt précoce)
+\EndFor
+
+\State $\boldsymbol{\theta}^* \gets \boldsymbol{\theta}_t$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Application à la Détection de Tumeurs Cérébrales}
+
+Dans le contexte de l'imagerie médicale, $\mathcal{D}_{\text{train}}$ comprend les volumes d'IRM et les étiquettes correspondantes binaires ou multiclasses (classe tumorale, p. ex., bénigne, bas grade, haut grade ; ou tumeur versus non-tumeur). L'architecture du réseau comprend généralement des couches convolutives pour l'extraction de caractéristiques spatiales, des couches de pooling pour la réduction de dimensionnalité, et des couches entièrement connectées pour la classification. La passe avant traite les données d'IRM d'entrée à travers cette cascade, produisant des logits que la fonction softmax convertit en probabilités de classe. La perte cross-entropie quantifie l'erreur de prédiction, et la rétropropagation propage les gradients à tous les paramètres du réseau, permettant une optimisation efficace.
+
+\subsection{Considérations de Convergence}
+
+Le comportement de convergence dépend de l'initialisation, du calendrier du taux d'apprentissage et des propriétés de l'ensemble de données. L'initialisation appropriée des poids (par exemple, l'initialisation de He pour les réseaux ReLU) garantit que les distributions d'activation restent stables dans toutes les couches. Les calendriers de taux d'apprentissage qui décroissent au fil du temps (par exemple, décroissance exponentielle ou réduction par étapes) équilibrent l'exploration initiale avec le raffinement ultérieur. La validation sur les données retenues détecte le surapprentissage ; l'arrêt précoce termine l'entraînement lorsque la perte de validation cesse de s'améliorer, empêchant une dégradation de la performance de généralisation.
+
+\section{Conclusion}
+
+L'entraînement des réseaux de neurones convolutifs pour la détection des tumeurs cérébrales intègre plusieurs cadres mathématiques : l'algèbre tensorique pour la représentation des données multidimensionnelles, la convolution pour l'extraction de caractéristiques spatiales, les fonctions d'activation non-linéaires pour l'expressivité, la perte cross-entropie pour la classification probabiliste, et la rétropropagation pour le calcul efficace des gradients. L'algorithme d'optimisation SGD ajuste itérativement les paramètres du réseau pour minimiser la perte d'entraînement, la sélection appropriée des hyperparamètres et la régularisation garantissant une généralisation robuste aux données d'imagerie médicale non vues. Cette fondation mathématique systématique permet la construction de systèmes de diagnostic interprétables et théoriquement fondés pour l'application clinique.
+
+\end{document}

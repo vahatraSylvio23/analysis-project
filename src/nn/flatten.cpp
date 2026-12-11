@@ -6,19 +6,33 @@ Flatten::Flatten() {
 }
 
 Tensor Flatten::forward(const Tensor& input) {
-    // Store original shape for backward
+    mOriginalShape.clear();
+    mOutputShape.clear();
+    if (input.size() == 0) {
+        throw std::invalid_argument("Flatten expects a non-empty tensor");
+    }
+
     mOriginalShape = input.shape();
-    
-    // Flatten to 1D: reshape to [total_size]
-    std::vector<size_t> flatShape = {input.size()};
-    return input.reshape(flatShape);
+
+    if (input.ndim() <= 1) {
+        mOutputShape = {input.size()};
+        return input.reshape(mOutputShape);
+    }
+
+    const size_t batchSize = input.shape().front();
+    mOutputShape = {batchSize, input.size() / batchSize};
+    return input.reshape(mOutputShape);
 }
 
 Tensor Flatten::backward(const Tensor& gradOutput) {
-    // Reshape gradient back to original shape
     if (mOriginalShape.empty()) {
-        return gradOutput;
+        throw std::logic_error("Flatten backward called before forward");
     }
+
+    if (gradOutput.shape() != mOutputShape) {
+        throw std::invalid_argument("Flatten backward gradient shape does not match forward output");
+    }
+
     return gradOutput.reshape(mOriginalShape);
 }
 

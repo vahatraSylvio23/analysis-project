@@ -13,9 +13,9 @@
     {"type": "softmax"}
   ],
   "hyperparameters": {
-    "learning_rate": 0.001,
+    "learning_rate": 0.01,
     "batch_size": 32,
-    "epochs": 20,
+    "epochs": 40,
     "input_shape": [32, 32, 3],
     "num_classes": 10
   }

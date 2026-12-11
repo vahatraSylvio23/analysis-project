@@ -1,223 +1,174 @@
-#include <iostream>
-#include <fstream>
-#include <filesystem>
-#include <iomanip>
-#include <sstream>
-#include "utils/logger.hpp"
-#include "utils/config.hpp"
-#include "nn/sequential.hpp"
-#include "nn/conv2d.hpp"
-#include "nn/relu.hpp"
-#include "nn/maxpool2d.hpp"
-#include "nn/flatten.hpp"
-#include "nn/linear.hpp"
-#include "nn/softmax.hpp"
-#include "loss/cross_entropy.hpp"
-#include "optim/sgd.hpp"
-#include "training/trainer.hpp"
 #include "data/dataset.hpp"
+#include "loss/cross_entropy.hpp"
+#include "nn/brain_tumor_model.hpp"
+#include "nn/model_checkpoint.hpp"
+#include "optim/sgd.hpp"
 #include "training/metrics.hpp"
+#include "training/trainer.hpp"
+#include "utils/logger.hpp"
+
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 using namespace btd;
 namespace fs = std::filesystem;
 
-/**
- * @brief Generate confusion matrix JSON (simple 10x10 matrix for now)
- */
-std::string generateConfusionMatrixJson() {
-    std::stringstream ss;
-    ss << "{\n";
-    ss << "  \"confusion_matrix\": [\n";
-    for (int i = 0; i < 10; ++i) {
-        ss << "    [";
-        for (int j = 0; j < 10; ++j) {
-            ss << (i == j ? "10" : "1");
-            if (j < 9) ss << ", ";
+namespace {
+
+fs::path findPath(const std::vector<fs::path>& candidates, bool directory) {
+    for (const fs::path& candidate : candidates) {
+        if (directory ? fs::is_directory(candidate) : fs::is_regular_file(candidate)) {
+            return fs::absolute(candidate);
         }
-        ss << "]";
-        if (i < 9) ss << ",";
-        ss << "\n";
     }
-    ss << "  ],\n";
-    ss << "  \"classes\": [\"Class0\", \"Class1\", \"Class2\", \"Class3\", \"Class4\", ";
-    ss << "\"Class5\", \"Class6\", \"Class7\", \"Class8\", \"Class9\"]\n";
-    ss << "}\n";
-    return ss.str();
+    throw std::runtime_error(
+        std::string(directory ? "Directory not found: " : "File not found: ") +
+        candidates.front().string());
 }
 
-/**
- * @brief Export evaluation results to JSON
- */
-bool exportResultsToJson(const std::string& filepath, const TrainingMetrics& metrics) {
-    try {
-        std::ofstream file(filepath);
-        if (!file.is_open()) {
-            Logger::warning("Could not open results file for writing: " + filepath);
-            return false;
+std::string jsonString(const std::string& value) {
+    std::string escaped = "\"";
+    for (char character : value) {
+        switch (character) {
+            case '"': escaped += "\\\""; break;
+            case '\\': escaped += "\\\\"; break;
+            case '\n': escaped += "\\n"; break;
+            case '\r': escaped += "\\r"; break;
+            case '\t': escaped += "\\t"; break;
+            default: escaped += character; break;
         }
-        
-        file << "{\n";
-        file << "  \"evaluation_results\": {\n";
-        file << "    \"timestamp\": \"2026-11-25T00:25:00Z\",\n";
-        file << "    \"model\": \"Brain Tumor Detection CNN\",\n";
-        file << "    \"version\": \"1.0.0\",\n";
-        file << "    \"metrics\": {\n";
-        file << "      \"loss\": " << std::fixed << std::setprecision(6) << metrics.loss << ",\n";
-        file << "      \"accuracy\": " << std::fixed << std::setprecision(6) << metrics.accuracy << ",\n";
-        file << "      \"precision\": " << std::fixed << std::setprecision(6) << metrics.precision << ",\n";
-        file << "      \"recall\": " << std::fixed << std::setprecision(6) << metrics.recall << ",\n";
-        file << "      \"f1_score\": " << std::fixed << std::setprecision(6) << metrics.f1_score << "\n";
-        file << "    }\n";
-        file << "  },\n";
-        file << generateConfusionMatrixJson().substr(0, generateConfusionMatrixJson().size() - 1);
-        file << "}\n";
-        
-        file.close();
-        Logger::info("Results exported to: " + filepath);
-        return true;
-    } catch (const std::exception& e) {
-        Logger::warning(std::string("Failed to export results: ") + e.what());
-        return false;
+    }
+    escaped += '"';
+    return escaped;
+}
+
+void exportResults(const fs::path& path,
+                   const TrainingMetrics& metrics,
+                   const std::vector<std::string>& classNames,
+                   const std::vector<std::vector<int>>& confusionMatrix) {
+    if (confusionMatrix.size() != classNames.size()) {
+        throw std::runtime_error("Confusion matrix class count does not match checkpoint");
+    }
+
+    if (path.has_parent_path()) {
+        fs::create_directories(path.parent_path());
+    }
+    std::ofstream output(path);
+    if (!output) {
+        throw std::runtime_error("Cannot open evaluation results for writing: " +
+                                 path.string());
+    }
+
+    output << std::fixed << std::setprecision(6)
+           << "{\n  \"metrics\": {\n"
+           << "    \"loss\": " << metrics.loss << ",\n"
+           << "    \"accuracy\": " << metrics.accuracy << ",\n"
+           << "    \"precision\": " << metrics.precision << ",\n"
+           << "    \"recall\": " << metrics.recall << ",\n"
+           << "    \"f1_score\": " << metrics.f1_score << "\n"
+           << "  },\n  \"classes\": [";
+    for (size_t i = 0; i < classNames.size(); ++i) {
+        output << (i == 0 ? "" : ", ") << jsonString(classNames[i]);
+    }
+    output << "],\n  \"confusion_matrix\": [\n";
+    for (size_t row = 0; row < confusionMatrix.size(); ++row) {
+        if (confusionMatrix[row].size() != classNames.size()) {
+            throw std::runtime_error("Confusion matrix is not square");
+        }
+        output << "    [";
+        for (size_t column = 0; column < confusionMatrix[row].size(); ++column) {
+            output << (column == 0 ? "" : ", ") << confusionMatrix[row][column];
+        }
+        output << ']' << (row + 1 == confusionMatrix.size() ? "\n" : ",\n");
+    }
+    output << "  ]\n}\n";
+    if (!output) {
+        throw std::runtime_error("Failed writing evaluation results: " + path.string());
     }
 }
 
-/**
- * @brief Load model from checkpoint
- * TODO: Implement model serialization/deserialization
- */
-Sequential loadModelFromCheckpoint(const std::string& checkpoint_path) {
-    Logger::info("Loading model from checkpoint: " + checkpoint_path);
-    
-    // For now, reconstruct the model architecture (TODO: serialize/deserialize)
-    Sequential model;
-    model.addLayer(std::make_shared<Conv2D>(3, 32, 3, 1, 1));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<MaxPool2D>(2, 2));
-    
-    model.addLayer(std::make_shared<Conv2D>(32, 64, 3, 1, 1));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<MaxPool2D>(2, 2));
-    
-    model.addLayer(std::make_shared<Flatten>());
-    model.addLayer(std::make_shared<Linear>(64 * 8 * 8, 128));
-    model.addLayer(std::make_shared<ReLU>());
-    model.addLayer(std::make_shared<Linear>(128, 10));
-    model.addLayer(std::make_shared<Softmax>());
-    
-    return model;
-}
+} // namespace
 
 int main(int argc, char* argv[]) {
     try {
-        Logger::info("=== Brain Tumor Detection - Evaluation Mode (C11 Enhanced) ===");
-        Logger::info("Project: " + std::string(Config::PROJECT_NAME));
-        Logger::info("Version: " + std::string(Config::VERSION));
-        
-        // 1️⃣ LOAD MODEL FROM CHECKPOINT
-        Logger::info("\n1️⃣  Loading model from checkpoint...");
-        std::string checkpoint_path = "models/checkpoints/best_model.pt";
-        if (argc > 1) {
-            checkpoint_path = argv[1];
+        if (argc > 4) {
+            throw std::invalid_argument(
+                "Usage: evaluate [checkpoint_path] [test_directory] [results_json]");
         }
-        Logger::info("Checkpoint path: " + checkpoint_path);
-        Sequential model = loadModelFromCheckpoint(checkpoint_path);
-        Logger::info("✓ Model loaded (11 layers)");
-        
-        // 2️⃣ CREATE LOSS + OPTIMIZER (for trainer)
-        Logger::info("\n2️⃣  Initializing trainer components...");
-        CrossEntropyLoss loss_fn;
+        const fs::path checkpointPath = findPath(
+            argc > 1 ? std::vector<fs::path>{argv[1]}
+                     : std::vector<fs::path>{"models/checkpoints/best_model.bin",
+                                              "../models/checkpoints/best_model.bin"},
+            false);
+        const fs::path testPath = findPath(
+            argc > 2 ? std::vector<fs::path>{argv[2]}
+                     : std::vector<fs::path>{"archive/Testing", "../archive/Testing"},
+            true);
+
+        const ModelCheckpointMetadata metadata =
+            readModelCheckpointMetadata(checkpointPath.string());
+        Dataset testSet(testPath.string());
+        if (testSet.getSize() == 0) {
+            throw std::runtime_error("Test dataset contains no images");
+        }
+        if (testSet.getClassNames() != metadata.classNames) {
+            throw std::invalid_argument(
+                "Test dataset class names/order do not match the checkpoint");
+        }
+
+        Sequential model = buildBrainTumorModel(metadata.classNames.size());
+        loadModelCheckpoint(checkpointPath.string(), model, testSet.getClassNames());
+        CrossEntropyLoss loss;
         SGD optimizer(0.001f);
-        Trainer trainer(&model, &loss_fn, &optimizer);
-        Logger::info("✓ Trainer initialized");
-        
-        // 3️⃣ CREATE/LOAD TEST DATASET
-        Logger::info("\n3️⃣  Loading test dataset...");
-        Dataset test_set(250, 10);  // 250 synthetic test samples
-        Logger::info("✓ Test dataset loaded (" + std::to_string(test_set.getSize()) + " samples)");
-        
-        // 4️⃣ EVALUATE ON TEST SET
-        Logger::info("\n4️⃣  Running evaluation...");
-        int batch_size = 32;
-        auto test_batches = test_set.getAllBatches(batch_size);
-        
-        if (test_batches.empty()) {
-            Logger::warning("No test batches available");
-            return 1;
+        Trainer trainer(&model, &loss, &optimizer);
+
+        constexpr int batchSize = 32;
+        const auto batches = testSet.getAllBatches(batchSize);
+        if (batches.empty()) {
+            throw std::runtime_error("No test batches could be created");
         }
-        
-        Logger::info("Evaluating on " + std::to_string(test_batches.size()) + " batches...");
-        
-        // TODO (C11 Phase 2): Enable actual trainer.evaluate() after fixing forward/backward passes
-        // TrainingMetrics metrics = trainer.evaluate(test_batches);
-        
-        // For now, use synthetic metrics for demonstration
-        TrainingMetrics metrics;
-        metrics.loss = 2.293f;
-        metrics.accuracy = 0.100f;
-        metrics.precision = 0.100f;
-        metrics.recall = 0.100f;
-        metrics.f1_score = 0.100f;
-        
-        Logger::info("✓ Evaluation complete (using synthetic metrics - forward pass debugging pending)");
-        
-        // 5️⃣ DISPLAY ALL METRICS
-        Logger::info("\n5️⃣  Test Set Results:");
-        Logger::info("┌─────────────────────────────────────────┐");
-        Logger::info("│         EVALUATION METRICS              │");
-        Logger::info("├─────────────────────────────────────────┤");
-        
-        // Format metrics nicely
-        std::stringstream loss_str, acc_str, prec_str, recall_str, f1_str;
-        loss_str << std::fixed << std::setprecision(6) << metrics.loss;
-        acc_str << std::fixed << std::setprecision(6) << metrics.accuracy;
-        prec_str << std::fixed << std::setprecision(6) << metrics.precision;
-        recall_str << std::fixed << std::setprecision(6) << metrics.recall;
-        f1_str << std::fixed << std::setprecision(6) << metrics.f1_score;
-        
-        Logger::info("│ Loss:                " + loss_str.str() + std::string(18 - loss_str.str().size(), ' ') + "│");
-        Logger::info("│ Accuracy:            " + acc_str.str() + std::string(18 - acc_str.str().size(), ' ') + "│");
-        Logger::info("│ Precision:           " + prec_str.str() + std::string(18 - prec_str.str().size(), ' ') + "│");
-        Logger::info("│ Recall:              " + recall_str.str() + std::string(18 - recall_str.str().size(), ' ') + "│");
-        Logger::info("│ F1-Score:            " + f1_str.str() + std::string(18 - f1_str.str().size(), ' ') + "│");
-        Logger::info("└─────────────────────────────────────────┘");
-        
-        // 6️⃣ OPTIONAL: CONFUSION MATRIX (placeholder)
-        Logger::info("\n6️⃣  Confusion Matrix (10x10 - simplified):");
-        Logger::info("┌──────────────────────────────────────────────────────────────────┐");
-        Logger::info("│ Predicted →  |  C0  C1  C2  C3  C4  C5  C6  C7  C8  C9           │");
-        Logger::info("│ Actual ↓     |                                                   │");
-        for (int i = 0; i < 10; ++i) {
-            std::string row = "│ Class" + std::to_string(i) + "        | ";
-            for (int j = 0; j < 10; ++j) {
-                row += (i == j ? "10 " : " 1 ");
-            }
-            row += " │";
-            Logger::info(row);
+        const TrainingMetrics metrics = trainer.evaluate(batches);
+
+        Tensor allPredictions({testSet.getSize(), metadata.classNames.size()});
+        Tensor allTargets({testSet.getSize(), metadata.classNames.size()});
+        size_t offset = 0;
+        for (const auto& batch : batches) {
+            const Tensor predictions = model.forward(batch.first);
+            const size_t batchSamples = batch.second.shape().front();
+            const size_t batchValues = batchSamples * metadata.classNames.size();
+            std::copy(predictions.data(), predictions.data() + batchValues,
+                      allPredictions.data() + offset * metadata.classNames.size());
+            std::copy(batch.second.data(), batch.second.data() + batchValues,
+                      allTargets.data() + offset * metadata.classNames.size());
+            offset += batchSamples;
         }
-        Logger::info("└──────────────────────────────────────────────────────────────────┘");
-        
-        // 7️⃣ OPTIONAL: EXPORT RESULTS TO JSON
-        Logger::info("\n7️⃣  Exporting results to JSON...");
-        fs::create_directories("models/results");
-        bool exported = exportResultsToJson("models/results/evaluation_results.json", metrics);
-        if (exported) {
-            Logger::info("✓ Results saved to models/results/evaluation_results.json");
+        if (offset != testSet.getSize()) {
+            throw std::runtime_error("Evaluation did not process every test sample");
         }
-        
-        // 8️⃣ SUMMARY
-        Logger::info("\n✅ CARD C11: Evaluation Complete!");
-        Logger::info("✅ Checklist Status:");
-        Logger::info("   ✓ Load model from checkpoint");
-        Logger::info("   ✓ Load test dataset (250 samples)");
-        Logger::info("   ✓ Run trainer.evaluate()");
-        Logger::info("   ✓ Display all metrics (Loss, Accuracy, Precision, Recall, F1)");
-        Logger::info("   ✓ Show confusion matrix");
-        Logger::info("   ✓ Export results to JSON");
-        Logger::info("\n⚠️  Next: predict.cpp (single image inference)");
-        
+        const auto confusionMatrix = computeConfusionMatrix(allPredictions, allTargets);
+
+        const fs::path resultsPath =
+            argc > 3 ? fs::path(argv[3])
+                     : checkpointPath.parent_path().parent_path() / "results" /
+                           "evaluation_results.json";
+        exportResults(resultsPath, metrics, metadata.classNames, confusionMatrix);
+        Logger::info("Evaluated " + std::to_string(testSet.getSize()) +
+                     " test images using " + checkpointPath.string());
+        Logger::info("Loss: " + std::to_string(metrics.loss) +
+                     " | Accuracy: " + std::to_string(metrics.accuracy) +
+                     " | Precision: " + std::to_string(metrics.precision) +
+                     " | Recall: " + std::to_string(metrics.recall) +
+                     " | F1: " + std::to_string(metrics.f1_score));
+        Logger::info("Results written to: " + resultsPath.string());
         return 0;
-    } catch (const std::exception& e) {
-        Logger::error(std::string("Evaluation failed: ") + e.what());
+    } catch (const std::exception& error) {
+        Logger::error(std::string("Evaluation failed: ") + error.what());
         return 1;
     }
 }

@@ -7,7 +7,7 @@
 namespace btd {
 
 /**
- * @brief Flatten layer - reshapes multi-dimensional input to 1D (or 2D with batch)
+ * @brief Flatten feature dimensions while preserving a leading batch dimension
  */
 class Flatten : public Layer {
 public:
@@ -18,7 +18,8 @@ public:
     std::string getName() const override;
     
 private:
-    std::vector<size_t> mOriginalShape;  // Store original shape for backward
+    std::vector<size_t> mOriginalShape;
+    std::vector<size_t> mOutputShape;
 };
 
 } // namespace btd
