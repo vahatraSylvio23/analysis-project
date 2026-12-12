@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\onehalfspacing
+
+% ---------- Environnements ----------
+\newtheorem{theoreme}{Théorème}[section]
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+% ---------- Algorithme en français ----------
+\floatname{algorithm}{Algorithme}
+\renewcommand{\algorithmicrequire}{\textbf{Entrées :}}
+\renewcommand{\algorithmicensure}{\textbf{Sortie :}}
+\renewcommand{\algorithmicfor}{\textbf{pour}}
+\renewcommand{\algorithmicdo}{\textbf{faire}}
+\renewcommand{\algorithmicif}{\textbf{si}}
+\renewcommand{\algorithmicthen}{\textbf{alors}}
+
+% ---------- Notations ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,\,#2\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+\title{Fondamentaux mathématiques des réseaux de neurones convolutifs\\
+pour la classification de tumeurs cérébrales}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+L'analyse d'images d'IRM cérébrale pour repérer une tumeur est une application médicale où l'apprentissage profond est très utilisé. Ce document formalise la tâche de \emph{classification} d'une image (tumeur ou non, ou type de tumeur) par un réseau de neurones convolutif (CNN). La \emph{localisation} ou la \emph{segmentation} de la tumeur sont des tâches voisines, qui demandent d'autres sorties et d'autres pertes ; elles sont seulement évoquées à la section~\ref{sec:metriques}.
+
+L'objectif n'est pas de comparer des architectures, mais d'établir, avec des démonstrations quand elles sont courtes, les résultats mathématiques sur lesquels repose l'entraînement : espace de Hilbert des tenseurs, convolution comme opérateur linéaire, non-linéarités comme projections, perte cross-entropie et convexité, existence de minimiseurs, convergence de la descente de gradient, rétropropagation, initialisation, et critères d'évaluation clinique. Les résultats admis sont signalés comme tels.
+
+\paragraph{Notations.} La taille d'un mini-batch est notée $m$, le nombre total d'échantillons $N$, le nombre de couches $L$, l'indice de couche $k$. La perte d'un échantillon est $\ell(\bs{\theta};\mathbf{x},y)$ et le risque régularisé $J(\bs{\theta})$. Pour une couche $k$, $\mathbf{a}^{(k)}$ est la pré-activation et $\mathbf{h}^{(k)}$ l'activation, avec $\mathbf{h}^{(0)}=\mathbf{x}$.
+
+\section{Tenseurs et espace de Hilbert}
+
+Une image IRM est un tenseur $X\in\R^{C_{\mathrm{in}}\times H\times W}$ (avec $C_{\mathrm{in}}=1$ en niveaux de gris) et un mini-batch est un tenseur $\mathbf{X}\in\R^{m\times C_{\mathrm{in}}\times H\times W}$.
+
+\begin{definition}[Produit scalaire de Frobenius]
+Pour deux tenseurs $A,B$ de même forme, $\ip{A}{B}_F=\sum_{\text{indices}}A_{\cdots}B_{\cdots}$, et $\norm{A}_F=\sqrt{\ip{A}{A}_F}$. Pour des matrices, $\ip{A}{B}_F=\Tr(A^\top B)$.
+\end{definition}
+
+L'espace des tenseurs d'une forme donnée, muni de ce produit scalaire, est un espace euclidien (donc de Hilbert). Il vérifie l'inégalité de Cauchy--Schwarz $|\ip{A}{B}_F|\le\norm{A}_F\norm{B}_F$, avec égalité si et seulement si $A$ et $B$ sont colinéaires. Les résultats de projection et d'optimisation de la suite s'appliquent donc tels quels à l'espace des paramètres.
+
+\section{L'opération de convolution}
+
+\subsection{Définition}
+
+\begin{definition}
+Soit $X\in\R^{C_{\mathrm{in}}\times H\times W}$ et $C_{\mathrm{out}}$ filtres $F\in\R^{C_{\mathrm{out}}\times C_{\mathrm{in}}\times K_h\times K_w}$, de biais $\mathbf{b}\in\R^{C_{\mathrm{out}}}$. La sortie $Y\in\R^{C_{\mathrm{out}}\times H_{\mathrm{out}}\times W_{\mathrm{out}}}$ est
+\begin{equation}\label{eq:conv}
+Y_{c,h,w}=\sum_{c'=0}^{C_{\mathrm{in}}-1}\sum_{i=0}^{K_h-1}\sum_{j=0}^{K_w-1}X_{c',\,sh+i,\,sw+j}\,F_{c,c',i,j}+b_c,
+\end{equation}
+où $s$ est le stride et $X$ est complété par des zéros sur $p$ pixels de chaque côté. Les dimensions de sortie sont
+\[
+H_{\mathrm{out}}=\Big\lfloor\frac{H+2p-K_h}{s}\Big\rfloor+1,\qquad
+W_{\mathrm{out}}=\Big\lfloor\frac{W+2p-K_w}{s}\Big\rfloor+1 .
+\]
+\end{definition}
+
+\begin{remarque}
+La formule~\eqref{eq:conv} n'inverse pas le filtre : c'est une \emph{corrélation croisée}, comme dans les bibliothèques d'apprentissage. Cela ne change pas l'expressivité, car le filtre est appris : le filtre retourné est simplement un autre filtre.
+\end{remarque}
+
+\subsection{Le filtre comme gabarit}
+
+Notons $P_{h,w}(X)\in\R^{C_{\mathrm{in}}\times K_h\times K_w}$ le patch de $X$ de coordonnées $(sh+i,\,sw+j)$, $0\le i<K_h$, $0\le j<K_w$, et $F_c$ le $c$-ième filtre. Alors
+\[
+Y_{c,h,w}-b_c=\ip{P_{h,w}(X)}{F_c}_F .
+\]
+
+\begin{proposition}\label{prop:gabarit}
+$|Y_{c,h,w}-b_c|\le\norm{P_{h,w}(X)}_F\,\norm{F_c}_F$, avec égalité si et seulement si le patch est colinéaire au filtre.
+\end{proposition}
+
+\begin{proof}
+C'est l'inégalité de Cauchy--Schwarz dans l'espace des tenseurs de la section précédente.
+\end{proof}
+
+À norme de patch fixée, la réponse est donc maximale quand le patch a la forme du filtre : le filtre se comporte comme un gabarit (filtre adapté) que le réseau apprend. C'est le contenu précis de l'idée selon laquelle les premières couches détectent des bords et des textures.
+
+\subsection{Nombre de paramètres et coût}
+
+Une couche convolutive a $C_{\mathrm{out}}(C_{\mathrm{in}}K_hK_w+1)$ paramètres, indépendamment de $H$ et $W$ (partage des poids), et son évaluation coûte environ $H_{\mathrm{out}}W_{\mathrm{out}}\,C_{\mathrm{out}}\,C_{\mathrm{in}}\,K_hK_w$ multiplications-additions. Une couche dense reliant les mêmes entrées et sorties aurait $C_{\mathrm{out}}H_{\mathrm{out}}W_{\mathrm{out}}\cdot C_{\mathrm{in}}HW$ poids.
+
+\subsection{Point de vue opérateur}
+
+Pour $s=1$, la convolution est une application linéaire de $\R^{C_{\mathrm{in}}HW}$ dans $\R^{C_{\mathrm{out}}H_{\mathrm{out}}W_{\mathrm{out}}}$ dont la matrice $T_F$ est bloc-Toeplitz (bloc-circulante avec un padding périodique). Elle commute avec les translations (à l'effet de bord près), propriété d'\emph{équivariance par translation}.
+
+\begin{proposition}[admise, Sedghi et al.]\label{prop:spectre}
+Avec un padding périodique sur la grille $H\times W$, notons, pour une fréquence $\xi=(\xi_1,\xi_2)$,
+\[
+\widehat F(\xi)_{c,c'}=\sum_{i,j}F_{c,c',i,j}\,e^{-2\pi\mathrm{i}\,(\xi_1 i/H+\xi_2 j/W)}\in\mathbb{C}^{C_{\mathrm{out}}\times C_{\mathrm{in}}}.
+\]
+Alors les valeurs singulières de $T_F$ sont celles des matrices $\widehat F(\xi)$, et
+\[
+\norm{T_F}_2=\max_{\xi}\;\sigma_{\max}\big(\widehat F(\xi)\big).
+\]
+\end{proposition}
+
+La norme spectrale d'une couche convolutive se calcule donc par FFT et $HW$ petites SVD, sans former la matrice $T_F$. Avec un padding nul, la formule n'est qu'approchée.
+
+\section{Couches linéaires}
+
+Une couche dense calcule $\mathbf{z}=W\mathbf{x}+\mathbf{b}$ avec $W\in\R^{n_{\mathrm{out}}\times n_{\mathrm{in}}}$ ; pour un batch $\mathbf{X}\in\R^{m\times n_{\mathrm{in}}}$, $\mathbf{Z}=\mathbf{X}W^\top+\mathbf{1}_m\mathbf{b}^\top$. Pour $\mathbf{x},\mathbf{x}'$, $\norm{\mathbf{z}-\mathbf{z}'}\le\norm{W}_2\norm{\mathbf{x}-\mathbf{x}'}$, où $\norm{W}_2=\sigma_{\max}(W)$, et cette borne est atteinte. Le biais n'intervient pas dans la constante de Lipschitz.
+
+\section{Fonctions d'activation}
+
+\subsection{ReLU comme projection}
+
+La fonction $\relu(x)=\max(0,x)$ appliquée terme à terme est la projection orthogonale sur le convexe fermé $\R_+^n$ (produit de projections sur $[0,+\infty[$). Sa dérivée est $1$ pour $x>0$, $0$ pour $x<0$ ; en $x=0$ elle n'existe pas et on adopte la convention $\sigma'(0)=0$ (sous-gradient).
+
+On utilise la caractérisation de la projection sur un convexe fermé non vide $C$ d'un espace de Hilbert : $c=P_C(x)$ si et seulement si $c\in C$ et $\ip{x-c}{z-c}\le 0$ pour tout $z\in C$.
+
+\begin{lemme}\label{lem:proj}
+Pour $C$ convexe fermé non vide, $P_C$ est $1$-lipschitzienne : $\norm{P_C(x)-P_C(y)}\le\norm{x-y}$.
+\end{lemme}
+
+\begin{proof}
+Posons $c=P_C(x)$, $d=P_C(y)$. La caractérisation avec $z=d$ puis avec les rôles échangés donne $\ip{x-c}{d-c}\le0$ et $\ip{y-d}{c-d}\le0$. En additionnant, $\ip{(x-y)-(c-d)}{d-c}\le0$, soit
+\[
+\norm{c-d}^2\le\ip{x-y}{c-d}\le\norm{x-y}\,\norm{c-d}.
+\]
+On divise par $\norm{c-d}$ si celui-ci est non nul.
+\end{proof}
+
+\begin{proposition}[Lipschitz du réseau]\label{prop:lip}
+Considérons le calcul des logits $\mathbf{a}^{(L)}=W^{(L)}\sigma\big(\cdots\sigma(W^{(1)}\mathbf{x}+\mathbf{b}^{(1)})\cdots\big)+\mathbf{b}^{(L)}$ avec $\sigma=\relu$, où $W^{(k)}$ désigne la matrice (éventuellement $T_F$) de la couche $k$. Si l'on insère entre ces couches du pooling (moyenne ou maximum) sur des fenêtres non chevauchantes, la propriété reste vraie. Alors
+\[
+\norm{\mathbf{a}^{(L)}(\mathbf{x})-\mathbf{a}^{(L)}(\mathbf{x}')}\le\Big(\prod_{k=1}^{L}\norm{W^{(k)}}_2\Big)\norm{\mathbf{x}-\mathbf{x}'}.
+\]
+\end{proposition}
+
+\begin{proof}
+Chaque couche linéaire est lipschitzienne de constante $\norm{W^{(k)}}_2$ ; $\relu$ l'est de constante $1$ par le lemme~\ref{lem:proj}. Pour le pooling sur fenêtres non chevauchantes, la moyenne sur $n$ valeurs vérifie $\big(\tfrac1n\sum a_i-\tfrac1n\sum b_i\big)^2\le\tfrac1n\sum(a_i-b_i)^2$ (Cauchy--Schwarz), et $|\max a_i-\max b_i|\le\max|a_i-b_i|$ ; dans les deux cas la norme euclidienne ne croît pas. Une composition de fonctions lipschitziennes l'est avec le produit des constantes.
+\end{proof}
+
+Cette borne contrôle la sensibilité du réseau aux perturbations de l'image (bruit d'acquisition, artefacts) ; elle est en général pessimiste, car elle est un majorant produit des normes spectrales.
+
+\subsection{Softmax}
+
+Pour $\mathbf{z}\in\R^K$, $\softmax(\mathbf{z})_i=e^{z_i}/\sum_je^{z_j}$ est une distribution de probabilité strictement positive. Pour $K=2$, $\softmax(\mathbf{z})_1=\sigma_{\mathrm{sig}}(z_1-z_2)$ où $\sigma_{\mathrm{sig}}$ est la sigmoïde : la classification binaire est un cas particulier.
+
+\section{Perte cross-entropie}
+
+\subsection{Définition et gradient}
+
+Pour un échantillon d'étiquette one-hot $\mathbf{y}$ (la classe vraie est $c$) et des logits $\mathbf{z}$, avec $\hat{\mathbf{p}}=\softmax(\mathbf{z})$,
+\[
+\ell(\mathbf{z},\mathbf{y})=-\sum_{i=1}^K y_i\log\hat p_i=-z_c+\log\sum_{j=1}^Ke^{z_j}.
+\]
+
+\begin{proposition}\label{prop:ce}
+$\nabla_{\mathbf{z}}\,\ell=\hat{\mathbf{p}}-\mathbf{y}$ et $\nabla_{\mathbf{z}}^2\,\ell=\operatorname{diag}(\hat{\mathbf{p}})-\hat{\mathbf{p}}\hat{\mathbf{p}}^\top\succeq0$. Ainsi $\ell$ est convexe en $\mathbf{z}$, mais pas strictement (le noyau de la hessienne contient $\mathbf{1}$).
+\end{proposition}
+
+\begin{proof}
+La dérivation de $-z_c+\log\sum_je^{z_j}$ par rapport à $z_i$ donne $-y_i+\hat p_i$, puis la dérivation de $\hat p_i$ donne la hessienne. Pour $\mathbf{v}\in\R^K$, $\mathbf{v}^\top\!\big(\operatorname{diag}(\hat{\mathbf p})-\hat{\mathbf p}\hat{\mathbf p}^\top\big)\mathbf{v}=\sum_i\hat p_iv_i^2-\big(\sum_i\hat p_iv_i\big)^2\ge0$ (variance de $v$ sous la loi $\hat{\mathbf p}$) ; elle est nulle pour $\mathbf{v}=\mathbf{1}$.
+\end{proof}
+
+La convexité en $\mathbf{z}$ ne donne pas la convexité en $\bs\theta$ : la composition avec un réseau non linéaire est en général non convexe.
+
+\subsection{Lecture en théorie de l'information}
+
+Soit $p$ la loi vraie et $q$ la loi prédite sur $K$ classes, $q_i>0$. Alors $H(p,q)=-\sum p_i\log q_i=H(p)+\KL(p\|q)$, où $\KL(p\|q)=\sum_ip_i\log(p_i/q_i)\ge0$.
+
+\begin{proposition}
+$\KL(p\|q)\ge0$, avec égalité si et seulement si $q=p$.
+\end{proposition}
+
+\begin{proof}
+Par concavité du logarithme (Jensen) appliquée sur le support $S$ de $p$ : $-\KL(p\|q)=\sum_{i\in S}p_i\log(q_i/p_i)\le\log\sum_{i\in S}q_i\le\log1=0$. L'égalité impose $q_i/p_i$ constant sur $S$ et $\sum_{S}q_i=1$, donc $q=p$.
+\end{proof}
+
+La cross-entropie est donc minimisée, à $p$ fixée, exactement quand $q=p$, et son minimum vaut l'entropie $H(p)$. Pour une étiquette one-hot, $H(p)=0$ : on a $\ell\ge0$, et comme $\hat{\mathbf p}>0$, la borne $0$ n'est jamais atteinte à logits finis ; minimiser $\ell$ pousse les logits vers l'infini, ce qui motive la régularisation.
+
+\subsection{Risque empirique régularisé}
+
+Sur les données $\{(\mathbf{x}_n,y_n)\}_{n=1}^N$, on minimise
+\[
+J(\bs\theta)=\frac1N\sum_{n=1}^N\ell\big(f_{\bs\theta}(\mathbf{x}_n),y_n\big)+\frac\lambda2\norm{\bs\theta}^2,\qquad\lambda>0 .
+\]
+Sur un mini-batch $\mathcal{B}$ de taille $m$, la perte du batch est la moyenne $\frac1m\sum_{(\mathbf x,y)\in\mathcal B}\ell$, ce qui rend son ordre de grandeur indépendant de $m$.
+
+\section{Existence et caractérisation des minimiseurs}
+
+\begin{proposition}[existence]\label{prop:existence}
+Si $f_{\bs\theta}(\mathbf x)$ est continue en $\bs\theta$ (c'est le cas d'un CNN à activations ReLU), $J$ admet un minimiseur global.
+\end{proposition}
+
+\begin{proof}
+Comme $\ell\ge0$, $J(\bs\theta)\ge\frac\lambda2\norm{\bs\theta}^2$, donc $J$ est coercive : l'ensemble de sous-niveau $\{J\le J(0)\}$ est fermé (continuité) et borné, donc compact en dimension finie. Par le théorème de Weierstrass, $J$ y atteint son minimum, qui est global.
+\end{proof}
+
+\begin{proposition}[cas convexe : dernière couche]\label{prop:elliptique}
+Si les caractéristiques $\mathbf{h}^{(L-1)}$ sont fixées et que seule la dernière couche est entraînée, le risque sans terme $\frac\lambda2\norm{\cdot}^2$ est convexe en $(W^{(L)},\mathbf{b}^{(L)})$ ; $J$ est alors $\lambda$-elliptique :
+\[
+\ip{\nabla J(\bs\theta)-\nabla J(\bs\theta')}{\bs\theta-\bs\theta'}\ge\lambda\norm{\bs\theta-\bs\theta'}^2 .
+\]
+Le minimiseur $\bs\theta^\ast$ est alors unique et, pour tout $\bs\theta$,
+\[
+\norm{\bs\theta-\bs\theta^\ast}\le\frac1\lambda\norm{\nabla J(\bs\theta)}.
+\]
+\end{proposition}
+
+\begin{proof}
+La partie convexe $G$ de $J$ vérifie $\ip{\nabla G(\bs\theta)-\nabla G(\bs\theta')}{\bs\theta-\bs\theta'}\ge0$ (monotonie du gradient) et le terme $\frac\lambda2\norm{\cdot}^2$ contribue exactement $\lambda\norm{\bs\theta-\bs\theta'}^2$. L'ellipticité entraîne la stricte convexité, donc l'unicité. Avec $\nabla J(\bs\theta^\ast)=0$ : $\lambda\norm{\bs\theta-\bs\theta^\ast}^2\le\ip{\nabla J(\bs\theta)}{\bs\theta-\bs\theta^\ast}\le\norm{\nabla J(\bs\theta)}\norm{\bs\theta-\bs\theta^\ast}$.
+\end{proof}
+
+Pour le réseau complet, $J$ n'est ni convexe ni lisse (ReLU) : les algorithmes de la section suivante ne garantissent la convergence que vers des points critiques ($\nabla J=0$ aux points de différentiabilité), qui peuvent être des minima locaux ou des points selle. L'estimation d'erreur ci-dessus sert de critère d'arrêt dans le cas convexe.
+
+\section{Poids, contraintes et conditions KKT}
+
+\begin{proposition}[décroissance des poids et contrainte de norme]\label{prop:kkt}
+Soit $\mathcal{L}$ convexe et différentiable. Le problème $\min\mathcal{L}(\bs\theta)$ sous $\norm{\bs\theta}^2\le R^2$ ($R>0$) admet les conditions de Karush--Kuhn--Tucker : il existe $\mu\ge0$ tel que
+\[
+\nabla\mathcal L(\bs\theta)+2\mu\bs\theta=0,\qquad\norm{\bs\theta}^2\le R^2,\qquad\mu\big(\norm{\bs\theta}^2-R^2\big)=0 .
+\]
+Elles sont suffisantes (problème convexe) et nécessaires (la qualification des contraintes est vérifiée : si la contrainte est active, son gradient $2\bs\theta\ne0$). Les points KKT sont donc les minimiseurs de $\mathcal L+\mu\norm{\bs\theta}^2$, c'est-à-dire du risque avec décroissance des poids $\lambda=2\mu$.
+\end{proposition}
+
+Pour une perte non convexe, ceci n'est plus qu'une correspondance au niveau de la stationnarité (les conditions nécessaires subsistent, mais pas la suffisance). En pratique, $\lambda$ est choisi par validation plutôt que déduit de $R$.
+
+\begin{remarque}[projection]
+La projection sur la boule fermée de rayon $R$ est $P(\mathbf x)=\mathbf x$ si $\norm{\mathbf x}\le R$, et $R\,\mathbf x/\norm{\mathbf x}$ sinon. Une contrainte de norme maximale sur les poids correspond à la \emph{descente de gradient projetée} $\bs\theta_{t+1}=P\big(\bs\theta_t-\eta\nabla\mathcal L(\bs\theta_t)\big)$. Le \emph{rognage de gradient} $\mathbf g\mapsto\mathbf g\min(1,c/\norm{\mathbf g})$ est la projection du gradient $\mathbf g$ sur la boule de rayon $c$ (et non une contrainte sur $\bs\theta$) : il borne la taille de chaque pas.
+\end{remarque}
+
+\section{Algorithmes d'optimisation}
+
+\subsection{Descente de gradient comme itération de point fixe}
+
+La descente de gradient à pas fixe $\bs\theta_{t+1}=T(\bs\theta_t)$ avec $T(\bs\theta)=\bs\theta-\rho\nabla J(\bs\theta)$ est une itération de point fixe, dont les points fixes sont exactement les points critiques.
+
+\begin{proposition}[contraction]\label{prop:contraction}
+Soit $J$ $\alpha$-elliptique, de gradient $M$-lipschitzien. Pour tout $\rho>0$,
+\[
+\norm{T(\bs u)-T(\bs v)}^2\le\big(1-2\rho\alpha+\rho^2M^2\big)\norm{\bs u-\bs v}^2 .
+\]
+Pour $0<\rho<2\alpha/M^2$, $T$ est contractante : l'itération converge de façon linéaire vers l'unique minimiseur $\bs\theta^\ast$, avec $\norm{\bs\theta_t-\bs\theta^\ast}\le q^t\norm{\bs\theta_0-\bs\theta^\ast}$, $q=\sqrt{1-2\rho\alpha+\rho^2M^2}<1$.
+\end{proposition}
+
+\begin{proof}
+On développe
+\begin{multline*}
+\norm{T(\bs u)-T(\bs v)}^2=\norm{\bs u-\bs v}^2-2\rho\ip{\nabla J(\bs u)-\nabla J(\bs v)}{\bs u-\bs v}\\
++\rho^2\norm{\nabla J(\bs u)-\nabla J(\bs v)}^2,
+\end{multline*}
+puis on utilise l'ellipticité pour le terme central et le caractère lipschitzien pour le dernier. La condition $1-2\rho\alpha+\rho^2M^2<1$ équivaut à $0<\rho<2\alpha/M^2$ ; le théorème du point fixe de Banach conclut.
+\end{proof}
+
+\begin{proposition}[cas quadratique]\label{prop:quad}
+Pour $J(\bs\theta)=\frac12\ip{A\bs\theta}{\bs\theta}-\ip{\mathbf b}{\bs\theta}$ avec $A$ symétrique définie positive, de valeurs propres $0<\lambda_{\min}\le\dots\le\lambda_{\max}$ : $\nabla J=A\bs\theta-\mathbf b$, $\nabla^2J=A$, et l'erreur obéit à $\bs e_{t+1}=(I-\rho A)\bs e_t$. L'itération converge si et seulement si $0<\rho<2/\lambda_{\max}$ ; le pas optimal est $\rho^\ast=2/(\lambda_{\min}+\lambda_{\max})$, de taux
+\[
+\norm{I-\rho^\ast A}_2=\frac{\kappa-1}{\kappa+1},\qquad\kappa=\frac{\lambda_{\max}}{\lambda_{\min}} .
+\]
+\end{proposition}
+
+\begin{proof}
+$\norm{I-\rho A}_2=\max_i|1-\rho\lambda_i|$, qui est $<1$ si et seulement si $0<\rho<2/\lambda_{\max}$. Cette quantité est minimale quand $1-\rho\lambda_{\min}=\rho\lambda_{\max}-1$, d'où $\rho^\ast$ et le taux.
+\end{proof}
+
+\begin{remarque}
+La condition $2/\lambda_{\max}$ est plus précise que celle de la proposition~\ref{prop:contraction} appliquée au cas quadratique ($\alpha=\lambda_{\min}$, $M=\lambda_{\max}$), qui donne $2\lambda_{\min}/\lambda_{\max}^2$. Au voisinage d'un minimum strict où la hessienne $H\succ0$, la proposition~\ref{prop:quad} s'applique localement avec $A=H$. Plus $\kappa$ est grand (vallée étroite), plus la convergence est lente : c'est le conditionnement qui explique la lenteur sur des fonctions de type Rosenbrock, et l'intérêt de la normalisation des activations.
+\end{remarque}
+
+\begin{proposition}[cas non convexe lisse]\label{prop:nonconv}
+Si $J$ est minorée par $J^\ast$ et $\nabla J$ est $L$-lipschitzien, la descente de gradient de pas $\rho=1/L$ vérifie
+\[
+\min_{0\le t<T}\norm{\nabla J(\bs\theta_t)}^2\le\frac{2L\,\big(J(\bs\theta_0)-J^\ast\big)}{T}.
+\]
+\end{proposition}
+
+\begin{proof}
+Le lemme de descente $J(\mathbf y)\le J(\mathbf x)+\ip{\nabla J(\mathbf x)}{\mathbf y-\mathbf x}+\frac L2\norm{\mathbf y-\mathbf x}^2$ avec $\mathbf y=\mathbf x-\frac1L\nabla J(\mathbf x)$ donne $J(\bs\theta_{t+1})\le J(\bs\theta_t)-\frac1{2L}\norm{\nabla J(\bs\theta_t)}^2$. On somme de $t=0$ à $T-1$ et on minore $J(\bs\theta_T)$ par $J^\ast$.
+\end{proof}
+
+Cette proposition suppose un gradient lipschitzien, ce qui n'est pas vrai globalement pour un réseau ReLU ; elle donne l'ordre de grandeur de ce qu'on peut espérer (convergence vers un point critique, non vers un minimum global).
+
+\subsection{Descente de gradient stochastique}
+
+À chaque itération, on remplace $\nabla J$ par le gradient d'un mini-batch $\mathcal B$ tiré uniformément :
+\[
+\bs\theta_{t+1}=\bs\theta_t-\eta_t\Big(\frac1{m}\sum_{(\mathbf x,y)\in\mathcal B}\nabla_{\bs\theta}\ell(\bs\theta_t;\mathbf x,y)+\lambda\bs\theta_t\Big).
+\]
+Pour un tirage uniforme, ce gradient est un estimateur sans biais de $\nabla J$ ; si les échantillons sont tirés indépendamment, sa variance décroît comme $\sigma^2/m$ où $\sigma^2$ est la variance du gradient par échantillon. À pas constant, les itérés ne convergent que vers un voisinage du minimum, dont la taille croît avec $\eta$ ; la convergence presque sûre dans le cas convexe demande les conditions de Robbins--Monro $\sum_t\eta_t=\infty$ et $\sum_t\eta_t^2<\infty$ (résultat admis). D'où les calendriers de taux d'apprentissage décroissants.
+
+\subsection{Méthode de Newton}
+
+Appliquée à $\nabla J$, la méthode de Newton s'écrit $\bs\theta_{t+1}=\bs\theta_t-[\nabla^2J(\bs\theta_t)]^{-1}\nabla J(\bs\theta_t)$ (en pratique on résout le système linéaire $\nabla^2J(\bs\theta_t)\,\bs\delta_t=-\nabla J(\bs\theta_t)$). Pour une fonctionnelle quadratique, elle converge en une itération. Plus généralement, si $\nabla J\in C^2$ et si la hessienne est inversible en un point critique $\bs\theta^\ast$, il existe un voisinage dans lequel la convergence est quadratique : $\norm{\bs\theta_{t+1}-\bs\theta^\ast}\le M\norm{\bs\theta_t-\bs\theta^\ast}^2$ (résultat classique, admis).
+
+Mais pour un réseau à $n$ paramètres ($n\sim10^6$ à $10^8$), la hessienne coûte $O(n^2)$ en mémoire et sa résolution $O(n^3)$ ; la méthode est de plus attirée par les points selle. C'est pourquoi on utilise des méthodes du premier ordre.
+
+\section{Rétropropagation}
+
+\subsection{Couches denses}
+
+Pour une couche dense, $\mathbf a^{(k)}=W^{(k)}\mathbf h^{(k-1)}+\mathbf b^{(k)}$ et $\mathbf h^{(k)}=\sigma(\mathbf a^{(k)})$ pour $k<L$ ; la sortie est $\hat{\mathbf p}=\softmax(\mathbf a^{(L)})$. Posons $\bs\delta^{(k)}=\partial\ell/\partial\mathbf a^{(k)}$.
+
+\begin{itemize}
+\item \textbf{Sortie.} Par la proposition~\ref{prop:ce}, $\bs\delta^{(L)}=\hat{\mathbf p}-\mathbf y$. On n'écrit pas $\nabla\ell\odot\sigma'(\mathbf a^{(L)})$ : le jacobien du softmax n'est pas diagonal, et la formule $\hat{\mathbf p}-\mathbf y$ en tient compte.
+\item \textbf{Poids et biais.} Comme $\partial a_i^{(k)}/\partial W^{(k)}_{ij}=h_j^{(k-1)}$, on a $\dfrac{\partial\ell}{\partial W^{(k)}}=\bs\delta^{(k)}\big(\mathbf h^{(k-1)}\big)^\top$ et $\dfrac{\partial\ell}{\partial\mathbf b^{(k)}}=\bs\delta^{(k)}$.
+\item \textbf{Propagation.} $\dfrac{\partial\ell}{\partial\mathbf h^{(k-1)}}=\big(W^{(k)}\big)^\top\bs\delta^{(k)}$, donc pour $k\ge2$,
+\[
+\bs\delta^{(k-1)}=\Big(\big(W^{(k)}\big)^\top\bs\delta^{(k)}\Big)\odot\sigma'\big(\mathbf a^{(k-1)}\big).
+\]
+\end{itemize}
+
+Le gradient d'un mini-batch est la moyenne des gradients par échantillon.
+
+\subsection{Couches convolutives}
+
+Soit $G=\partial\ell/\partial Y\in\R^{C_{\mathrm{out}}\times H_{\mathrm{out}}\times W_{\mathrm{out}}}$ le gradient amont de la couche~\eqref{eq:conv} avec $s=1$. En dérivant~\eqref{eq:conv} :
+
+\begin{align}
+\frac{\partial\ell}{\partial F_{c,c',i,j}}&=\sum_{h,w}G_{c,h,w}\,X_{c',h+i,\,w+j},\label{eq:gradF}\\
+\frac{\partial\ell}{\partial b_c}&=\sum_{h,w}G_{c,h,w},\label{eq:gradb}\\
+\frac{\partial\ell}{\partial X_{c',u,v}}&=\sum_{c}\sum_{i,j}F_{c,c',i,j}\,G_{c,\,u-i,\,v-j},\label{eq:gradX}
+\end{align}
+avec $G=0$ hors de son domaine. Le gradient du noyau~\eqref{eq:gradF} est une corrélation de l'entrée avec le gradient amont, sommée sur toutes les positions (conséquence du partage des poids) ; le gradient d'entrée~\eqref{eq:gradX} est une convolution transposée, l'action de $T_F^\top$. La passe arrière a donc le même coût asymptotique que la passe avant. Pour un stride $s>1$, on remplace $h+i$ par $sh+i$ dans~\eqref{eq:gradF} et l'on n'additionne dans~\eqref{eq:gradX} que les termes pour lesquels $u-i$ et $v-j$ sont multiples de $s$.
+
+\subsection{Pooling}
+
+Pour le pooling par maximum, le gradient amont est transmis à la position du maximum de chaque fenêtre et vaut $0$ ailleurs ; pour le pooling moyen sur une fenêtre de $n$ éléments, il est réparti uniformément avec un facteur $1/n$.
+
+\section{Initialisation de He}
+
+Soit une couche d'entrée $n_{\mathrm{in}}$ valeurs $h_j$ et de poids $w_{ij}$ indépendants des $h_j$, centrés, de variance $\Var(w)$, avec $a_i=\sum_jw_{ij}h_j$. Alors $\Var(a_i)=n_{\mathrm{in}}\Var(w)\,\E[h^2]$. Si l'activation précédente est $h=\relu(a')$ avec $a'$ symétrique autour de $0$, alors $\E[h^2]=\tfrac12\Var(a')$. En imposant $\Var(a)=\Var(a')$ d'une couche à l'autre,
+\[
+\Var(w)=\frac{2}{n_{\mathrm{in}}},\qquad n_{\mathrm{in}}=C_{\mathrm{in}}K_hK_w\ \text{pour une couche convolutive.}
+\]
+Ce calcul repose sur des hypothèses d'indépendance et de symétrie qui ne sont qu'approximativement vérifiées ; il justifie néanmoins l'échelle de l'initialisation.
+
+\section{Algorithme complet d'entraînement}
+
+\begin{algorithm}[ht]
+\caption{Entraînement d'un CNN par SGD avec rétropropagation}
+\label{alg:training}
+\begin{algorithmic}[1]
+\Require Données d'entraînement $\mathcal D_{\mathrm{train}}$, nombre d'époques $E$, taille de batch $m$, calendrier $\eta(t)$, décroissance $\lambda$, seuil de rognage $c$ (optionnel), patience $P$
+\Ensure Paramètres $\bs\theta^\ast$
+\State Initialiser $\bs\theta_0$ (He, section précédente) ; $t\gets0$
+\For{$e=1$ \textbf{à} $E$}
+    \State Mélanger $\mathcal D_{\mathrm{train}}$ au niveau des patients
+    \For{chaque mini-batch $\mathcal B$ de taille $m$}
+        \State \textbf{Passe avant} : pour chaque $(\mathbf x,y)\in\mathcal B$ et $k=1,\dots,L$,
+        \State \hspace{1.5em}$\mathbf a^{(k)}\gets W^{(k)}\mathbf h^{(k-1)}+\mathbf b^{(k)}$ (produit matriciel ou convolution)
+        \State \hspace{1.5em}$\mathbf h^{(k)}\gets\sigma(\mathbf a^{(k)})$ si $k<L$
+        \State \hspace{1.5em}$\hat{\mathbf p}\gets\softmax(\mathbf a^{(L)})$
+        \State $\mathcal L_{\mathcal B}\gets\frac1m\sum_{(\mathbf x,y)\in\mathcal B}\ell(\hat{\mathbf p},y)$
+        \State \textbf{Passe arrière} : $\bs\delta^{(L)}\gets\hat{\mathbf p}-\mathbf y$
+        \For{$k=L$ \textbf{à} $1$ par pas de $-1$}
+            \State $\partial W^{(k)}\gets\bs\delta^{(k)}\big(\mathbf h^{(k-1)}\big)^\top$, \quad $\partial\mathbf b^{(k)}\gets\bs\delta^{(k)}$ \Comment{pour une couche convolutive : \eqref{eq:gradF}--\eqref{eq:gradb}}
+            \If{$k\ge2$}
+                \State $\bs\delta^{(k-1)}\gets\big((W^{(k)})^\top\bs\delta^{(k)}\big)\odot\sigma'(\mathbf a^{(k-1)})$ \Comment{pour une couche convolutive : \eqref{eq:gradX}}
+            \EndIf
+        \EndFor
+        \State Moyenner sur le batch les gradients obtenus pour former $\mathbf g=\nabla_{\bs\theta}\mathcal L_{\mathcal B}$
+        \State (optionnel) $\mathbf g\gets\mathbf g\,\min\big(1,\,c/\norm{\mathbf g}\big)$
+        \State $\bs\theta_{t+1}\gets\bs\theta_t-\eta(t)\big(\mathbf g+\lambda\bs\theta_t\big)$ ; \quad $t\gets t+1$
+    \EndFor
+    \State Évaluer la perte de validation (patients distincts de ceux d'entraînement)
+    \State Arrêt anticipé si elle ne s'améliore pas depuis $P$ époques ; garder le meilleur $\bs\theta$
+\EndFor
+\State $\bs\theta^\ast\gets$ meilleur point de validation
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Réglage de $\eta$.} Dans le cas quadratique ou localement quadratique, la proposition~\ref{prop:quad} impose $\eta<2/\lambda_{\max}(\nabla^2J)$ ; c'est le fait qu'un pas trop grand diverge, et non une règle empirique.
+
+\section{Évaluation en contexte clinique}\label{sec:metriques}
+
+L'exactitude globale est trompeuse si les classes sont déséquilibrées. À partir de la matrice de confusion (VP, FP, VN, FN) :
+\[
+\text{sensibilité}=\frac{VP}{VP+FN},\qquad
+\text{spécificité}=\frac{VN}{VN+FP}.
+\]
+La courbe ROC trace la sensibilité en fonction de $1-\text{spécificité}$ lorsque le seuil de décision varie, et l'AUC est l'aire sous cette courbe.
+
+\paragraph{Seuil de décision.} Soit $p=P(\text{tumeur}\mid\mathbf x)$ et $c_{FN}$, $c_{FP}$ les coûts d'un faux négatif et d'un faux positif. Annoncer « tumeur » est préférable si le coût espéré d'un faux négatif dépasse celui d'un faux positif : $p\,c_{FN}\ge(1-p)\,c_{FP}$, soit $p\ge c_{FP}/(c_{FP}+c_{FN})$. Si $c_{FN}\gg c_{FP}$, le seuil optimal est bien inférieur à $0{,}5$.
+
+\paragraph{Déséquilibre de classes.} On peut pondérer la perte, $\ell_w=-\sum_iw_iy_i\log\hat p_i$ avec $w_i$ décroissant avec la fréquence de la classe $i$, ce qui revient à modifier les coûts implicites. Ceci décale les probabilités prédites : elles ne sont plus calibrées, ce qu'il faut corriger si on les interprète comme des probabilités.
+
+\paragraph{Segmentation.} Pour la segmentation, une perte courante est le Dice doux $1-\dfrac{2\ip{\hat{\mathbf p}}{\mathbf g}}{\norm{\hat{\mathbf p}}^2+\norm{\mathbf g}^2}$ où $\mathbf g$ est le masque de référence.
+
+\paragraph{Fuite de données.} Les coupes d'un même patient doivent appartenir au même ensemble (entraînement, validation ou test), sans quoi la performance est surestimée.
+
+\section{Limites et conclusion}
+
+Ce document établit les propriétés mathématiques des briques d'un CNN : la convolution est un opérateur linéaire structuré dont on contrôle la norme spectrale (proposition~\ref{prop:spectre}) ; ReLU est une projection, donc $1$-lipschitzienne (lemme~\ref{lem:proj}) ; la cross-entropie est convexe en les logits et minimale exactement à la loi vraie (propositions~\ref{prop:ce} et suivante) ; un minimiseur du risque régularisé existe toujours (proposition~\ref{prop:existence}) ; la descente de gradient converge sous des conditions explicites de pas (propositions~\ref{prop:contraction} à~\ref{prop:nonconv}) ; la rétropropagation se calcule par des opérations de même coût que la passe avant.
+
+Ces résultats ont des limites qu'il faut garder en tête. Pour le réseau complet, la fonction de coût est non convexe et non lisse : l'existence d'un minimiseur ne dit rien sur le point atteint, ni sur sa qualité de généralisation. Les bornes de Lipschitz sont des majorants pessimistes. Rien ici ne garantit la performance sur des données d'un autre centre ou d'un autre scanner ; elle ne peut être établie que par une évaluation expérimentale rigoureuse, sur des données indépendantes des données d'entraînement et en tenant compte des critères de la section~\ref{sec:metriques}. Enfin, un modèle de ce type est une aide à la décision et non un diagnostic ; son usage clinique relève d'une validation réglementaire et médicale.
+
+\begin{thebibliography}{9}
+\bibitem{sedghi} H.~Sedghi, V.~Gupta, P.~Long. \emph{The Singular Values of Convolutional Layers}. ICLR, 2019.
+\bibitem{he} K.~He, X.~Zhang, S.~Ren, J.~Sun. \emph{Delving Deep into Rectifiers}. ICCV, 2015.
+\bibitem{robbins} H.~Robbins, S.~Monro. \emph{A Stochastic Approximation Method}. Ann. Math. Statist., 1951.
+\bibitem{goodfellow} I.~Goodfellow, Y.~Bengio, A.~Courville. \emph{Deep Learning}. MIT Press, 2016.
+\end{thebibliography}
+
+\end{document}
